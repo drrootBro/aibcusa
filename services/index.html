@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Web Design &amp; Hosting for Upstate NY Small Businesses – AIBC International LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Fast, mobile-first websites for Upstate NY small businesses — built in days, not months. Local Launch Special: go live for $299 (70% off the regular $999 launch fee). Serving Ithaca, Binghamton, Syracuse & Rochester." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,560;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a2b4c;
+      --ink-deep: #101f38;
+      --accent: #2459ff;
+      --paper: #fdfcf8;
+      --bg-soft: #f6f3ea;
+      --border: #e4ddcb;
+      --border-strong: #cfc7ae;
+      --text-body: #3d4c64;
+      --text-muted: #5d6c85;
+      --sale: #b23a2e;
+      --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--primary);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #dbe4ff;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* NAVIGATION */
+    .nav {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(253, 252, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-strong);
+      z-index: 10;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .brand span {
+      font-family: var(--font-body);
+      font-size: 0.82em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      white-space: nowrap;
+      overflow-x: auto;
+      padding-left: 20px;
+    }
+
+    .nav a {
+      margin-left: 22px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+    }
+
+    .nav a.active {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--paper);
+      padding: 148px 8% 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-hero-inner {
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+      line-height: 1.08;
+      font-weight: 560;
+      margin: 0 0 1.1rem;
+      letter-spacing: -0.015em;
+      max-width: 840px;
+    }
+
+    .page-hero .sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.42rem;
+      line-height: 1.5;
+      font-weight: 500;
+      margin: 0 0 20px;
+      max-width: 760px;
+      color: #2f405f;
+    }
+
+    .page-hero .serving {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 3px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 0 0 26px;
+    }
+
+    .page-hero .trust {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin: 0;
+      max-width: 700px;
+      color: var(--text-body);
+      border-left: 2px solid var(--border-strong);
+      padding-left: 22px;
+    }
+
+    /* GENERAL SECTION */
+    .section {
+      padding: 76px 10%;
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 3vw, 2.45rem);
+      font-weight: 560;
+      line-height: 1.12;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .section h2::before {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 3px;
+      background: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      max-width: 720px;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin: 0 0 38px;
+    }
+
+    /* PRICING CARDS */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      align-items: stretch;
+      counter-reset: cardnum;
+    }
+
+    .price-card {
+      position: relative;
+      padding: 32px 30px 34px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .price-card::after {
+      counter-increment: cardnum;
+      content: counter(cardnum, decimal-leading-zero);
+      position: absolute;
+      bottom: 24px;
+      right: 28px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #a3adc0;
+    }
+
+    .price-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 16px 32px -18px rgba(26, 43, 76, 0.28);
+    }
+
+    .price-card.featured {
+      border: 1px solid var(--primary);
+      border-top: 4px solid var(--primary);
+      background: #ffffff;
+      box-shadow: 0 18px 36px -20px rgba(26, 43, 76, 0.35);
+    }
+
+    .price-card h3 {
+      font-family: var(--font-display);
+      margin: 14px 0 8px;
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.25;
+      padding-right: 34px;
+    }
+
+    .price-card p.lead {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .price-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      line-height: 1.8;
+      color: var(--text-body);
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 8px 0 14px;
+    }
+
+    .price-line .was {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-line .now {
+      font-family: var(--font-display);
+      font-size: 2.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .price-line .amount {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .price-line .unit {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sale-badge {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 3px;
+      background: var(--sale);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      align-self: flex-start;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 3px 8px rgba(178, 58, 46, 0.35);
+    }
+
+    .plan-tag {
+      display: inline-block;
+      padding: 0;
+      background: none;
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+
+    .plan-tag::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      background: var(--primary);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    .spots {
+      margin-top: 18px;
+      font-weight: 600;
+      color: var(--sale);
+      line-height: 1.65;
+    }
+
+    .plan-note {
+      margin-top: 18px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* SHOWCASE */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    .showcase-item {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .showcase-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 16px 32px -18px rgba(26, 43, 76, 0.28);
+    }
+
+    /* 截图占位块：demo 截图产出后，把下面 .showcase-shot 这个 div
+       整体替换成 <img src="showcase-xxx.jpg" alt="..." style="width:100%;display:block;"> */
+    .showcase-shot {
+      aspect-ratio: 16 / 10;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .showcase-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .showcase-caption {
+      padding: 18px 22px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .showcase-caption strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .showcase-caption span {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.97rem;
+    }
+
+    /* SERVICE CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      align-items: start;
+      counter-reset: cardnum;
+    }
+
+    .card {
+      position: relative;
+      padding: 30px 28px 32px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .card::after {
+      counter-increment: cardnum;
+      content: counter(cardnum, decimal-leading-zero);
+      position: absolute;
+      top: 24px;
+      right: 26px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #a3adc0;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 16px 32px -18px rgba(26, 43, 76, 0.28);
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.25;
+      padding-right: 34px;
+    }
+
+    .card p.lead {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      line-height: 1.8;
+      color: var(--text-body);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+
+    .badge::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .step {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .step strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.14rem;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    .step p {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+
+    /* FINE PRINT */
+    .fineprint {
+      max-width: 820px;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    .fineprint li {
+      margin-bottom: 8px;
+    }
+
+    .fineprint li::marker {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      max-width: 720px;
+      box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
+    }
+
+    .contact-box p {
+      margin: 12px 0;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .contact-box a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      background: var(--primary);
+      color: #ffffff !important;
+      border: 1px solid var(--primary);
+      margin-top: 12px;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--ink-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -12px rgba(26, 43, 76, 0.55);
+    }
+
+    footer {
+      padding: 36px 10%;
+      border-top: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      margin-left: 14px;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        padding-left: 0;
+        width: 100%;
+      }
+
+      .nav a {
+        margin-left: 0;
+        margin-right: 18px;
+      }
+
+      .page-hero {
+        padding: 132px 6% 52px;
+      }
+
+      .page-hero h1 {
+        font-size: 2.15rem;
+      }
+
+      .page-hero .sub {
+        font-size: 1.22rem;
+      }
+
+      .page-hero .trust {
+        padding-left: 16px;
+      }
+
+      .section {
+        padding: 58px 6%;
+      }
+
+      .price-card,
+      .card {
+        padding: 26px 22px 28px;
+      }
+
+      .price-line .now {
+        font-size: 2.4rem;
+      }
+
+      .price-line .amount {
+        font-size: 2rem;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <div class="brand">
+      AIBC International LLC <span>/ RootBro Software</span>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/#products">Products</a>
+      <a href="/services/" class="active">Web Design &amp; Hosting</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- PAGE HERO -->
+  <main class="page-hero">
+    <div class="page-hero-inner">
+      <h1>Fast, Mobile-First Websites for Upstate NY Small Businesses</h1>
+      <p class="sub">Modern, high-converting websites built in days — not months. Starting at $299.</p>
+      <span class="serving">Serving Ithaca, Binghamton, Syracuse &amp; Rochester</span>
+      <p class="trust">
+        Based in Ithaca, New York. When you write or call, you talk to the person
+        who actually builds your site — no call center, no account manager, no
+        hand-offs. More than a decade of experience building software and web
+        products, now available to small businesses across Upstate New York.
+      </p>
+    </div>
+  </main>
+
+  <!-- PRICING -->
+  <section class="section" style="padding-bottom: 0;">
+    <h2>Simple, Upfront Pricing</h2>
+    <p class="section-intro">
+      See a finished preview of your new website first. If you like what you
+      see, here's exactly what it costs — no hidden fees, no surprises.
+    </p>
+
+    <div class="pricing-grid">
+
+      <!-- STARTER LAUNCH -->
+      <div class="price-card featured">
+        <span class="sale-badge">70% OFF · Local Launch Special</span>
+        <h3>Starter Launch</h3>
+        <p class="lead">Your preview website, live on your own domain.</p>
+        <div class="price-line">
+          <span class="was">$999</span>
+          <span class="now">$299</span>
+          <span class="unit">one-time</span>
+        </div>
+        <ul>
+          <li>Modern, mobile-responsive website — looks right on phones, tablets, and computers</li>
+          <li>Basic local SEO setup, so nearby customers can find you on Google</li>
+          <li>Secure (HTTPS) connection and contact form set up</li>
+          <li>Connected to your Google Maps listing</li>
+          <li>Full source code ownership — the site is 100% yours</li>
+        </ul>
+        <p class="spots">
+          Launch special pricing is limited to a first group of local
+          businesses. When those spots are gone, the launch fee goes back
+          to $999.
+        </p>
+      </div>
+
+      <!-- HANDS-FREE HOSTING -->
+      <div class="price-card">
+        <span class="plan-tag">Most Hands-Off</span>
+        <h3>Hands-Free Hosting</h3>
+        <p class="lead">We run the technical side. You run your business.</p>
+        <div class="price-line">
+          <span class="amount">$29</span>
+          <span class="unit">/ month</span>
+        </div>
+        <ul>
+          <li>Fast cloud hosting &amp; SSL security included</li>
+          <li>Free custom domain for the 1st year</li>
+          <li>Monthly text &amp; photo updates included — hours, prices, announcements</li>
+          <li>Security updates and regular backups</li>
+          <li>One person to email when anything looks wrong</li>
+        </ul>
+        <p class="plan-note">Every live site runs on a hosting plan. This is the one most local businesses pick.</p>
+      </div>
+
+      <!-- GROWTH + VIRTUAL RECEPTIONIST -->
+      <div class="price-card">
+        <span class="plan-tag">Growth</span>
+        <h3>Growth + 24/7 Virtual Receptionist</h3>
+        <p class="lead">Everything in Hosting, plus a front desk that never sleeps.</p>
+        <div class="price-line">
+          <span class="amount">$79</span>
+          <span class="unit">/ month</span>
+        </div>
+        <ul>
+          <li>Everything in Hands-Free Hosting</li>
+          <li>After-hours answering — nights and weekends, your customers always reach someone</li>
+          <li>Instant quotes for common jobs, even while you're busy or closed</li>
+          <li>Collects customer phone numbers so you can call back and close the job</li>
+          <li>Priority updates — your changes jump the queue</li>
+        </ul>
+        <p class="plan-note">Built for businesses that lose jobs when the phone goes unanswered after hours.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section class="section" style="padding-bottom: 0;">
+    <h2>Recent Local Launches</h2>
+    <p class="section-intro">
+      Sample websites built for the kinds of businesses we serve across
+      Upstate New York.
+    </p>
+
+    <div class="showcase-grid">
+
+      <div class="showcase-item">
+        <!-- SHOWCASE 1（律所）：demo 截图产出后，把下面这个 div 换成图片，例如：
+             <img src="showcase-law.jpg" alt="Law firm website sample" style="width:100%;display:block;">
+             图片文件放进 services/ 文件夹同级即可。 -->
+        <div class="showcase-shot">Website Preview<br>Coming Soon</div>
+        <div class="showcase-caption">
+          <strong>Law Firm</strong>
+          <span>Clean, trustworthy design with click-to-call on every page.</span>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <!-- SHOWCASE 2（汽修）：demo 截图产出后，把下面这个 div 换成图片，例如：
+             <img src="showcase-auto.jpg" alt="Auto repair website sample" style="width:100%;display:block;"> -->
+        <div class="showcase-shot">Website Preview<br>Coming Soon</div>
+        <div class="showcase-caption">
+          <strong>Auto Repair Shop</strong>
+          <span>Services, hours, and directions up front — built for phone searches.</span>
+        </div>
+      </div>
+
+      <div class="showcase-item">
+        <!-- SHOWCASE 3（诊所）：demo 截图产出后，把下面这个 div 换成图片，例如：
+             <img src="showcase-clinic.jpg" alt="Dental clinic website sample" style="width:100%;display:block;"> -->
+        <div class="showcase-shot">Website Preview<br>Coming Soon</div>
+        <div class="showcase-caption">
+          <strong>Dental Clinic</strong>
+          <span>Appointment requests and insurance info, easy to find on mobile.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MORE SERVICES (no price tags) -->
+  <section class="section">
+    <h2>More Services</h2>
+    <p class="section-intro">
+      Need more than the launch package? Pricing depends on your situation.
+      After you see the demo, you get one fixed written quote. No surprises,
+      no changes mid-project.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <span class="badge">Most Popular</span>
+        <h3>Website Refresh</h3>
+        <p class="lead">For businesses that already have a site.</p>
+        <ul>
+          <li>Your existing site, rebuilt with a modern design</li>
+          <li>Works properly on phones and tablets</li>
+          <li>Your current pages and content, cleaned up and moved over</li>
+          <li>Faster loading, secure (HTTPS) connection</li>
+          <li>Broken pages, outdated info, and dead links fixed</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge">From Scratch</span>
+        <h3>New Website</h3>
+        <p class="lead">A complete website, built new.</p>
+        <ul>
+          <li>5–8 pages: Home, Services, About, Gallery, Contact, and more</li>
+          <li>Designed around your business, not a generic template</li>
+          <li>Mobile-friendly and fast on every device</li>
+          <li>Contact form and Google Maps listing connected</li>
+          <li>Set up so customers can actually find you on Google</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge">Add-On</span>
+        <h3>Online Booking &amp; Features</h3>
+        <p class="lead">Added to a Refresh or New Website project.</p>
+        <ul>
+          <li>Online appointment booking or reservation requests</li>
+          <li>Quote-request and estimate forms</li>
+          <li>Menus, price lists, and photo galleries you can update</li>
+          <li>Customer review feeds and social media links</li>
+          <li>Gift card and online payment links</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge">Video</span>
+        <h3>Business Promo Video</h3>
+        <p class="lead">For your website, YouTube, and social media.</p>
+        <ul>
+          <li>A 30–60 second video that shows what your business does</li>
+          <li>Built from your photos, footage, and story</li>
+          <li>Versions sized for your website and social media</li>
+          <li>Yours to keep and reuse anywhere</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" style="padding-top: 0;">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <strong>1. See it first</strong>
+        <p>You get a working preview of your new site before you commit to anything. No mockup promises — the real thing, in your browser.</p>
+      </div>
+      <div class="step">
+        <strong>2. One fixed quote</strong>
+        <p>Tell us what you need beyond the launch package. You receive one fixed price in writing. It does not change mid-project.</p>
+      </div>
+      <div class="step">
+        <strong>3. Launch, then looked after</strong>
+        <p>Most projects go live within 1–3 weeks, depending on scope. Your hosting plan then handles hosting, updates, and small changes for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOD TO KNOW -->
+  <section class="section" style="padding-top: 0;">
+    <h2>Good to Know</h2>
+    <ul class="fineprint">
+      <li><strong>What the $299 covers:</strong> putting your preview website live on your domain, as shown in the preview. Bigger rebuilds or extra features are quoted separately — in writing, before any work starts.</li>
+      <li><strong>Hosting:</strong> every live site runs on a hosting plan (from $29/month) — that's what keeps it fast, secure, and backed up. Your domain (after the free first year) and any third-party booking/payment fees are billed at cost.</li>
+      <li><strong>Refresh vs. New:</strong> a Refresh keeps your current pages and content and rebuilds how they look and work. A New Website starts from a blank page. If your current site is broken or missing entirely, New is usually the honest recommendation — we'll tell you which one fits, and why.</li>
+      <li><strong>Not included:</strong> logo design and professional photography can be arranged separately.</li>
+      <li><strong>Your site stays yours:</strong> your domain, your content, your accounts — and with Starter Launch, the full source code too. If you ever move on, everything goes with you.</li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" style="padding-top: 0;">
+    <h2>Get Started</h2>
+    <p class="section-intro">
+      Seen a preview of your new site and want to talk it through? Or starting
+      from zero? Send an email describing your business and what you need —
+      you'll hear back from the person who does the work.
+    </p>
+
+    <div class="contact-box">
+      <p><strong>Company:</strong> AIBC International LLC</p>
+      <p><strong>Location:</strong> Ithaca, New York, United States</p>
+      <p><strong>Email:</strong> <a href="mailto:admin@aibcusa.com">admin@aibcusa.com</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+16072168520">(607) 216-8520</a></p>
+      <a class="btn-primary" href="mailto:admin@aibcusa.com?subject=Website%20project%20inquiry">Email Us About Your Project</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 AIBC International LLC. All rights reserved.
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/support.html">Support</a>
+  </footer>
+
+</body>
+</html>

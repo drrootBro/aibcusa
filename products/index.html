@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Products – AIBC International LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Live products from AIBC International LLC: MedEar Medical Interpreter, Japan Interpreter, SRT Studio, AI Keeper, Shanghan Lun, Body Relief, and books on Amazon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,560;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a2b4c;
+      --ink-deep: #101f38;
+      --accent: #2459ff;
+      --paper: #fdfcf8;
+      --bg-soft: #f6f3ea;
+      --border: #e4ddcb;
+      --border-strong: #cfc7ae;
+      --text-body: #3d4c64;
+      --text-muted: #5d6c85;
+      --sale: #b23a2e;
+      --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--primary);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #dbe4ff;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* NAVIGATION */
+    .nav {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(253, 252, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-strong);
+      z-index: 10;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .brand span {
+      font-family: var(--font-body);
+      font-size: 0.82em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      white-space: nowrap;
+      overflow-x: auto;
+      padding-left: 20px;
+    }
+
+    .nav a {
+      margin-left: 22px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: var(--paper);
+      padding: 148px 8% 84px;
+      border-bottom: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    .hero-grid {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-content::before {
+      content: "";
+      display: block;
+      width: 54px;
+      height: 3px;
+      background: var(--sale);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.7rem, 4.6vw, 4rem);
+      line-height: 1.04;
+      font-weight: 560;
+      margin: 0 0 1.2rem;
+      letter-spacing: -0.015em;
+    }
+
+    .hero p {
+      font-size: 1.18rem;
+      line-height: 1.7;
+      margin: 0 0 2.1rem;
+      max-width: 560px;
+      color: var(--text-body);
+    }
+
+    .hero-figure {
+      margin: 0;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      padding: 10px 10px 0;
+      box-shadow: 0 30px 50px -30px rgba(26, 43, 76, 0.35);
+      transform: rotate(0.6deg);
+    }
+
+    .hero-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .hero-figure figcaption {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding: 12px 6px 14px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff !important;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--ink-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -12px rgba(26, 43, 76, 0.55);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--primary);
+      color: var(--primary) !important;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
+
+    /* GENERAL SECTION */
+    .section {
+      padding: 88px 10%;
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 3vw, 2.45rem);
+      font-weight: 560;
+      line-height: 1.12;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .section h2::before {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 3px;
+      background: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      max-width: 720px;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin: 0 0 38px;
+    }
+
+    .subheading {
+      font-family: var(--font-display);
+      margin: 56px 0 24px;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* WEB SERVICES PROMO BAND (added 2026-12-02) */
+    .web-promo {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 64px 10%;
+    }
+
+    .web-promo-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      justify-content: space-between;
+    }
+
+    .web-promo h2 {
+      font-family: var(--font-display);
+      font-size: 2.05rem;
+      font-weight: 560;
+      line-height: 1.18;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      max-width: 640px;
+    }
+
+    .web-promo p {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: #c9d4e8;
+      max-width: 620px;
+    }
+
+    .web-promo .price {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .web-promo .btn-light {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      background: var(--paper);
+      color: var(--primary) !important;
+      border: 1px solid var(--paper);
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .web-promo .btn-light:hover {
+      background: transparent;
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
+
+    /* PRODUCTS GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      align-items: start;
+      counter-reset: cardnum;
+    }
+
+    .card {
+      position: relative;
+      padding: 30px 28px 32px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .card::after {
+      counter-increment: cardnum;
+      content: counter(cardnum, decimal-leading-zero);
+      position: absolute;
+      top: 24px;
+      right: 26px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #a3adc0;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 16px 32px -18px rgba(26, 43, 76, 0.28);
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      margin: 0 0 12px;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.25;
+      padding-right: 34px;
+    }
+
+    .card p {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+
+    .card a {
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .card p a,
+    .card .cta a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card p a:hover,
+    .card .cta a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .badge::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    /* WIDE CARD + VIDEO EMBED (added 2026-12-02: Services block) */
+    .card-wide {
+      grid-column: span 2;
+    }
+
+    .video-embed {
+      position: relative;
+      margin-top: 18px;
+      padding-top: 56.25%;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0e1626;
+      border: 1px solid var(--border-strong);
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .card .cta {
+      margin-top: 16px;
+      font-weight: 600;
+    }
+
+    /* PRODUCTS TEASER BAND (added 2026-12-02: products moved to /products/) */
+    .teaser {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 10%;
+    }
+
+    .teaser-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    .teaser h2 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .teaser p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      max-width: 720px;
+    }
+
+    @media (max-width: 720px) {
+      .card-wide {
+        grid-column: span 1;
+      }
+    }
+
+    /* ABOUT SECTION */
+    .about-bg {
+      background: var(--bg-soft);
+      max-width: none;
+    }
+
+    .about-inner {
+      max-width: 880px;
+      margin: auto;
+    }
+
+    .about-inner p {
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: var(--text-body);
+    }
+
+    .about-inner p:first-of-type {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      line-height: 1.5;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .principle {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 4px;
+      padding: 20px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      max-width: 720px;
+      box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
+    }
+
+    .contact-box p {
+      margin: 12px 0;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .contact-box a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 36px 10%;
+      border-top: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      margin-left: 14px;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .hero-content {
+        max-width: 640px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        padding-left: 0;
+        width: 100%;
+      }
+
+      .nav a {
+        margin-left: 0;
+        margin-right: 18px;
+      }
+
+      .hero {
+        padding: 128px 6% 60px;
+      }
+
+      .hero h1 {
+        font-size: 2.45rem;
+      }
+
+      .actions a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .section {
+        padding: 64px 6%;
+      }
+
+      .web-promo {
+        padding: 48px 6%;
+      }
+
+      .web-promo h2 {
+        font-size: 1.7rem;
+      }
+
+      .card {
+        padding: 26px 22px 28px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <div class="brand">
+      AIBC International LLC <span>/ RootBro Software</span>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/#services">Services</a>
+      <a href="/services/">Web Design &amp; Hosting</a>
+      <a href="/products/">Products</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="section" style="padding-top: 130px;">
+    <h2>Products</h2>
+    <p class="section-intro">
+      Software and books you can buy and use today — built by AIBC International LLC
+      and published under the RootBro Software brand. Looking for done-for-you work
+      instead? See our <a href="/services/">Web Design &amp; Hosting</a> and video services on the home page.
+    </p>
+
+    <h3 class="subheading">Available Products</h3>
+    <div class="grid">
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://apps.apple.com/us/app/medear-spanish/id6776947808"><h3>MedEar Medical Interpreter</h3></a>
+        <p>
+          Bilingual medical communication assistant for Spanish-speaking patients
+          in the U.S.<br>
+          • English ↔ Spanish medical support<br>
+          • Doctor visit recording and transcription — take the visit home to family<br>
+          • Medical term recognition and explanation<br>
+          • Patient question guidance<br>
+          • Offline phrase support
+        </p>
+        <p class="cta">
+          <a href="https://apps.apple.com/us/app/medear-spanish/id6776947808">App Store</a> ·
+          <a href="https://play.google.com/store/apps/details?id=com.aibcinternational.medear.spanish">Google Play</a> ·
+          <a href="/s-medear/">Details</a>
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Live on the App Store</span>
+        <a href="https://apps.apple.com/us/app/japan-interpreter/id6824141401"><h3>Japan Interpreter</h3></a>
+        <p>
+          A translation companion for English-speaking travelers in Japan —
+          built by the team behind japanmust.com.<br>
+          • Voice &amp; text translation for real travel situations<br>
+          • Made for visitors, not language students<br>
+          • Travel guides and tips at japanmust.com
+        </p>
+        <p class="cta">
+          <a href="https://apps.apple.com/us/app/japan-interpreter/id6824141401">Download on the App Store</a> ·
+          <a href="https://japanmust.com">japanmust.com</a>
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://www.amazon.com/dp/B0FD711HJ2"><h3>Books — Tianlan Young &amp; Dr RootBro</h3></a>
+        <p>
+          Eastern wisdom, retold for modern Western life — published on Amazon.<br>
+          • <em>Chinese Wisdom of Life and Leadership</em> — the Tao Te Ching for
+            modern life and work<br>
+          • <em>The Simplest Commentary on the Tao Te Ching</em><br>
+          • <em>Marriage Confusion</em> — revealing what your partner isn't saying<br>
+          • Editions in English, Chinese &amp; Japanese
+        </p>
+        <p class="cta"><a href="https://www.amazon.com/dp/B0FD711HJ2">Browse on Amazon →</a></p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://rootbro.com/srt"><h3>SRT Studio</h3></a>
+        <p>
+          Subtitle and transcript tools for creators, educators, and course makers.<br>
+          • MP3 to SRT workflow<br>
+          • Song subtitle editing support<br>
+          • Batch subtitle pipeline<br>
+          • Creator productivity tools
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <h3>AI Keeper – Chrome Extension</h3>
+        <p>
+          Local AI knowledge capture for researchers and creators.<br>
+          • Save useful AI responses<br>
+          • Organize knowledge locally<br>
+          • Export to CSV, Markdown, or spreadsheets<br>
+          • Built for personal knowledge management
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://rootbro.com/shanghan"><h3>Shanghan Lun</h3></a>
+        <p>
+          The classic Chinese medical text <em>Shanghan Lun</em> (Treatise on
+          Cold Damage), organized for study in one place.<br>
+          • Original text, passage by passage<br>
+          • The formulas, together with their source passages<br>
+          • Study notes alongside the text<br>
+          • A Chinese-language resource for TCM students and practitioners
+        </p>
+        <p class="cta"><a href="https://rootbro.com/shanghan">Open the Library →</a></p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://rootbro.com/body-relief"><h3>Body Relief</h3></a>
+        <p>
+          Find acupoints by where it hurts — tap the sore spot on a body
+          diagram and see the points that match it.<br>
+          • Tap a body area to find the related acupoints<br>
+          • A clear illustration for every point<br>
+          • Plain-language explanations, no jargon<br>
+          • Runs right in your browser — nothing to install
+        </p>
+        <p class="cta"><a href="https://rootbro.com/body-relief">Try Body Relief →</a></p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://www.etsy.com/listing/4630154609"><h3>One Page a Day — Grade 1 Workbook</h3></a>
+        <p>
+          Daily practice that keeps first graders in step with school — one
+          page a day, five minutes a day, for the whole school year.<br>
+          • 180 days — a full school year of practice<br>
+          • Math, phonics, and handwriting matched to the Grade 1 curriculum<br>
+          • One page a day — five minutes, no prep for parents<br>
+          • Scan-to-listen audio for every day's page
+        </p>
+        <p class="cta"><a href="https://www.etsy.com/listing/4630154609">See it on Etsy →</a></p>
+      </div>
+
+    </div>
+
+    <h3 class="subheading">Products in Development</h3>
+    <div class="grid">
+
+      <div class="card">
+        <span class="badge">In Development</span>
+        <h3>Language Learning Tools</h3>
+        <p>
+          AI-assisted tools for bilingual learning, vocabulary practice,
+          pronunciation support, and personalized study workflows.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">In Development</span>
+        <h3>Voice Technology Tools</h3>
+        <p>
+          Voice tools for narration support, multilingual speech workflows,
+          and educational media production.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">In Development</span>
+        <h3>Knowledge Management Systems</h3>
+        <p>
+          Practical systems for capturing, organizing, and reusing AI-assisted
+          research, notes, and structured knowledge.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" style="padding-top: 0;">
+    <h2>Contact</h2>
+    <p class="section-intro">
+      For support, business inquiries, or product information, contact AIBC International LLC.
+    </p>
+
+    <div class="contact-box">
+      <p><strong>Company:</strong> AIBC International LLC</p>
+      <p><strong>Location:</strong> New York, United States</p>
+      <p><strong>General:</strong> <a href="mailto:admin@aibcusa.com">admin@aibcusa.com</a></p>
+      <p><strong>Website:</strong> <a href="https://aibcusa.com">https://aibcusa.com</a></p>
+      <p><strong>Software Brand:</strong> <a href="https://rootbro.com">https://rootbro.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 AIBC International LLC. All rights reserved.
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/support.html">Support</a>
+  </footer>
+
+</body>
+</html>

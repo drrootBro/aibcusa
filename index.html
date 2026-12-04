@@ -4,15 +4,26 @@
   <meta charset="UTF-8" />
   <title>AIBC International LLC – AI Software Company</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="AIBC International LLC develops practical, privacy-first AI software for productivity, learning, knowledge management, and content creation." />
+  <meta name="description" content="AIBC International LLC helps small businesses put AI to work — websites, videos, and everyday tools that save time and bring in customers — and builds practical apps for solo founders and creators." />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #1a2b4c;
+      --ink-deep: #101f38;
       --accent: #2459ff;
-      --bg-soft: #f7f9fc;
-      --border: #e5eaf2;
-      --text-muted: #5f6f89;
+      --paper: #ffffff;
+      --bg-soft: #f4f6fa;
+      --border: #e3e8f0;
+      --border-strong: #c9d3e0;
+      --text-body: #3d4c64;
+      --text-muted: #5d6c85;
+      --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
     }
 
     * {
@@ -25,14 +36,24 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      font-family: var(--font-body);
       color: var(--primary);
-      background: #ffffff;
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #dbe4ff;
     }
 
     a {
       color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
     }
 
     /* NAVIGATION */
@@ -41,26 +62,30 @@
       position: fixed;
       top: 0;
       left: 0;
-      padding: 16px 5%;
+      padding: 14px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(229, 234, 242, 0.8);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-strong);
       z-index: 10;
     }
 
     .brand {
-      font-size: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--primary);
       white-space: nowrap;
     }
 
     .brand span {
+      font-family: var(--font-body);
+      font-size: 0.82em;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .nav-links {
@@ -70,45 +95,107 @@
     }
 
     .nav a {
-      margin-left: 20px;
+      margin-left: 22px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--primary);
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
     }
 
     /* HERO SECTION */
     .hero {
-      min-height: 88vh;
-      background:
-        linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 46%, rgba(255,255,255,0.35) 100%),
-        url('https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?auto=format&fit=crop&w=2000&q=80');
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: center;
-      padding: 110px 8% 70px;
-      color: var(--primary);
+      position: relative;
+      background: var(--ink-deep);
+      padding: 172px 8% 110px;
+      border-bottom: 1px solid var(--border);
+      color: #ffffff;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("assets/hero-network.webp") center / cover no-repeat;
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(13, 24, 44, 0.94) 0%,
+        rgba(13, 24, 44, 0.86) 38%,
+        rgba(13, 24, 44, 0.52) 68%,
+        rgba(13, 24, 44, 0.34) 100%
+      );
+      z-index: -1;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: auto;
     }
 
     .hero-content {
-      max-width: 660px;
+      max-width: 780px;
+    }
+
+    .hero-figure-wide {
+      margin-top: 54px;
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
-      line-height: 1.08;
-      font-weight: 750;
-      margin: 0 0 1rem;
-      letter-spacing: -0.03em;
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 5.8vw, 4.9rem);
+      line-height: 1.05;
+      font-weight: 800;
+      margin: 0 0 1.4rem;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
-      font-size: 1.25rem;
-      line-height: 1.65;
-      margin: 0 0 2rem;
+      font-size: 1.13rem;
+      line-height: 1.7;
+      margin: 0;
       max-width: 620px;
-      color: #2f405f;
+      color: rgba(219, 228, 246, 0.88);
+    }
+
+    .hero-figure {
+      margin: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 24px 44px -28px rgba(26, 43, 76, 0.3);
+    }
+
+    .hero-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .hero-figure figcaption {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding: 12px 6px 14px;
     }
 
     .actions {
@@ -120,75 +207,355 @@
     .btn-primary,
     .btn-outline {
       display: inline-block;
-      padding: 12px 28px;
-      border-radius: 8px;
+      padding: 14px 30px;
+      border-radius: 999px;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease,
+        box-shadow 0.2s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: white !important;
-      border: 2px solid var(--accent);
+      background: var(--primary);
+      color: #ffffff !important;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--ink-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -12px rgba(26, 43, 76, 0.55);
     }
 
     .btn-outline {
-      border: 2px solid var(--primary);
+      border: 1px solid var(--primary);
       color: var(--primary) !important;
-      background: rgba(255,255,255,0.55);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #ffffff !important;
+      transform: translateY(-1px);
     }
 
     /* GENERAL SECTION */
     .section {
-      padding: 80px 10%;
+      padding: 104px 10%;
       max-width: 1180px;
       margin: auto;
     }
 
     .section h2 {
-      font-size: 2rem;
-      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 3.8vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin: 0 0 16px;
       letter-spacing: -0.02em;
     }
 
     .section-intro {
       max-width: 760px;
       font-size: 1.1rem;
-      line-height: 1.7;
+      line-height: 1.75;
       color: var(--text-muted);
-      margin: 0 0 34px;
+      margin: 0 0 44px;
     }
 
     .subheading {
-      margin: 52px 0 22px;
-      font-size: 1.25rem;
+      font-family: var(--font-display);
+      margin: 56px 0 24px;
+      font-size: 1.35rem;
+      font-weight: 600;
       color: var(--primary);
+    }
+
+    /* VIEW TOGGLE (restored v3.6: Microsoft-style Services / Products switch) */
+    .toggle-wrap {
+      max-width: 1180px;
+      margin: 54px auto 0;
+    }
+
+    .toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 5px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.5);
+    }
+
+    .toggle button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      padding: 10px 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .toggle button:hover {
+      color: var(--primary);
+    }
+
+    .toggle button[aria-pressed="true"] {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .toggle button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .panel[hidden] {
+      display: none;
+    }
+
+    .panel.active {
+      animation: panel-in 0.45s ease both;
+    }
+
+    @keyframes panel-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* HERO TYPE (v3.6: lead line + quieter second paragraph) */
+    .hero .hero-lead {
+      font-size: 1.38rem;
+      line-height: 1.55;
+      font-weight: 500;
+      color: #ffffff;
+      max-width: 680px;
+      margin: 0 0 20px;
+    }
+
+    /* TECH STRIP (v3.7: abstract tech art accent between sections) */
+    .tech-strip {
+      max-width: 1180px;
+      margin: auto;
+      padding: 64px 10% 0;
+    }
+
+    .tech-strip img {
+      display: block;
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 16px;
+    }
+
+    /* SHOWCASE (v3.6: demo samples demoted to small supporting figures) */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      max-width: 940px;
+    }
+
+    .showcase .duo-figure {
+      max-width: 940px;
+    }
+
+    /* VISUAL BAND (v3.5: full-bleed real screenshot, solid panel on top) */
+    .band-wrap {
+      padding: 10px 10% 0;
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .visual-band {
+      position: relative;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 50px -34px rgba(26, 43, 76, 0.4);
+      background: var(--ink-deep);
+    }
+
+    .visual-band img {
+      display: block;
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .band-panel {
+      position: absolute;
+      left: 38px;
+      bottom: 38px;
+      max-width: 420px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px 28px;
+    }
+
+    .band-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.22;
+      margin: 0 0 8px;
+      color: var(--primary);
+    }
+
+    .band-panel p {
+      margin: 0;
+      line-height: 1.65;
+      color: var(--text-body);
+    }
+
+    /* WEB OFFER FEATURE (v3.4: bright feature block, replaces the dark band) */
+    .offer {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 84px 10%;
+    }
+
+    .offer-inner {
+      max-width: 780px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .offer h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.4vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      max-width: 640px;
+    }
+
+    .offer p {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--text-body);
+      max-width: 620px;
+    }
+
+    .offer .actions {
+      margin-top: 28px;
+    }
+
+    .offer .hero-figure {
+      transform: rotate(-0.5deg);
+    }
+
+    /* MOBILE SAMPLES FIGURE (v3.4: real demo screenshots, phone view) */
+    .duo-figure {
+      margin: 26px 0 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 24px 44px -30px rgba(26, 43, 76, 0.3);
+    }
+
+    .duo-imgs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .duo-imgs img {
+      flex: 1 1 0;
+      min-width: 0;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .duo-figure figcaption {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding: 12px 6px 14px;
+    }
+
+    .panel-more {
+      margin-top: 34px;
     }
 
     /* PRODUCTS GRID */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+      gap: 22px;
+      align-items: start;
+      counter-reset: cardnum;
     }
 
     .card {
-      padding: 26px;
+      position: relative;
+      padding: 34px 30px 36px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: #ffffff;
-      box-shadow: 0 8px 22px rgba(26, 43, 76, 0.04);
+      box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .card::after {
+      counter-increment: cardnum;
+      content: counter(cardnum, decimal-leading-zero);
+      position: absolute;
+      top: 24px;
+      right: 26px;
+      font-family: var(--font-display);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #b9c4d6;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 20px 38px -18px rgba(26, 43, 76, 0.3);
     }
 
     .card h3 {
+      font-family: var(--font-display);
       margin: 0 0 12px;
-      font-size: 1.16rem;
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.25;
+      padding-right: 34px;
     }
 
     .card p {
       margin: 0;
       line-height: 1.7;
-      color: #43536e;
+      color: var(--text-body);
     }
 
     .card a {
@@ -196,15 +563,80 @@
       color: var(--primary);
     }
 
+    .card p a,
+    .card .cta a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card p a:hover,
+    .card .cta a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     .badge {
       display: inline-block;
-      margin-bottom: 14px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: #eef3ff;
+      margin-bottom: 16px;
+      padding: 0;
+      background: none;
       color: var(--accent);
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .badge::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    /* WIDE CARD + VIDEO EMBED (added 2026-12-02: Services block) */
+    .card-wide {
+      grid-column: span 2;
+    }
+
+    .video-embed {
+      position: relative;
+      margin-top: 18px;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0e1626;
+      border: 1px solid var(--border-strong);
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      margin-top: 12px;
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .card .cta {
+      margin-top: 16px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 720px) {
+      .card-wide {
+        grid-column: span 1;
+      }
     }
 
     /* ABOUT SECTION */
@@ -214,52 +646,92 @@
     }
 
     .about-inner {
-      max-width: 980px;
+      max-width: 880px;
       margin: auto;
     }
 
     .about-inner p {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       line-height: 1.85;
-      color: #35465f;
+      color: var(--text-body);
+    }
+
+    .about-inner p:first-of-type {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--primary);
     }
 
     .principles {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 16px;
-      margin-top: 30px;
+      margin-top: 34px;
     }
 
     .principle {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      font-weight: 700;
+      border-top: 3px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
     }
 
     /* CONTACT */
     .contact-box {
-      padding: 28px;
+      padding: 38px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: #ffffff;
       max-width: 720px;
-      box-shadow: 0 8px 22px rgba(26, 43, 76, 0.04);
+      box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
     }
 
     .contact-box p {
       margin: 12px 0;
-      font-size: 1.08rem;
-      line-height: 1.6;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .contact-box a {
+      color: var(--accent);
+      font-weight: 600;
     }
 
     footer {
-      padding: 32px 10%;
-      border-top: 1px solid var(--border);
+      padding: 36px 10%;
+      border-top: 1px solid var(--border-strong);
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      margin-left: 14px;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .hero-content {
+        max-width: 640px;
+      }
+
+      .band-panel {
+        left: 24px;
+        bottom: 24px;
+      }
+
+      .offer-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
     }
 
     @media (max-width: 720px) {
@@ -280,8 +752,27 @@
       }
 
       .hero {
-        padding-left: 6%;
-        padding-right: 6%;
+        padding: 150px 6% 84px;
+      }
+
+      .hero::after {
+        background: linear-gradient(
+          180deg,
+          rgba(13, 24, 44, 0.94),
+          rgba(13, 24, 44, 0.86)
+        );
+      }
+
+      .tech-strip {
+        padding: 44px 6% 0;
+      }
+
+      .tech-strip img {
+        height: 76px;
+      }
+
+      .hero h1 {
+        font-size: 2.7rem;
       }
 
       .actions a {
@@ -289,8 +780,62 @@
         text-align: center;
       }
 
+      .toggle-wrap {
+        margin-top: 40px;
+      }
+
+      .toggle {
+        display: flex;
+        width: 100%;
+      }
+
+      .toggle button {
+        flex: 1 1 0;
+        padding: 10px 12px;
+      }
+
+      .hero .hero-lead {
+        font-size: 1.18rem;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
       .section {
-        padding: 64px 6%;
+        padding: 76px 6%;
+      }
+
+      .band-wrap {
+        padding: 6px 6% 0;
+      }
+
+      .visual-band img {
+        height: 250px;
+      }
+
+      .visual-band {
+        background: var(--paper);
+      }
+
+      .band-panel {
+        position: static;
+        max-width: none;
+        border: 0;
+        border-top: 1px solid var(--border);
+        padding: 22px;
+      }
+
+      .offer {
+        padding: 48px 6%;
+      }
+
+      .offer h2 {
+        font-size: 1.7rem;
+      }
+
+      .card {
+        padding: 26px 22px 28px;
       }
     }
   </style>
@@ -306,88 +851,217 @@
 
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#products">Products</a>
+      <a href="#services">Services</a>
+      <a href="/services/">Web Design &amp; Hosting</a>
+      <a href="/products/">Products</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO (v3.7: Microsoft-style welcome over an abstract tech-art background layer, no buttons) -->
   <main class="hero" id="home">
-    <div class="hero-content">
-      <h1>Practical AI Software for Productivity and Learning.</h1>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>Hi there, welcome to AIBC.</h1>
 
-      <p>
-        AIBC International LLC develops privacy-first AI software for professionals,
-        students, educators, and creators. Our products focus on writing, knowledge
-        management, learning, and content creation — designed to be simple,
-        practical, and user-controlled.
-      </p>
+        <p class="hero-lead">
+          We help small businesses put AI to work — a website that brings in
+          customers, a video that tells your story, everyday tools that take
+          routine work off your plate.
+        </p>
 
-      <div class="actions">
-        <a href="#products" class="btn-primary">Explore Products</a>
-        <a href="#about" class="btn-outline">About AIBC</a>
+        <p>
+          And we build practical apps for solo founders and independent
+          creators. No tech hype, no big-agency bills: you talk to the person
+          who does the work, and you see the finished result before you pay.
+        </p>
+      </div>
+
+      <!-- VIEW TOGGLE (restored v3.6: same-page Services / Products switch) -->
+      <div class="toggle-wrap">
+        <div class="toggle" role="group" aria-label="Show services or products">
+          <button type="button" id="btn-services" aria-pressed="true">Services</button>
+          <button type="button" id="btn-products" aria-pressed="false">Products</button>
+        </div>
       </div>
     </div>
   </main>
 
-  <!-- PRODUCTS -->
+  <!-- SERVICES PANEL (v3.6: default view of the Services / Products switch) -->
+  <div id="panel-services" class="panel active">
+
+  <!-- WEB OFFER (v3.4: bright feature block — replaces the dark promo band) -->
+  <section class="offer">
+    <div class="offer-inner">
+      <div>
+        <h2>Websites for Upstate NY Small Businesses — from $299</h2>
+        <p>
+          Fast, mobile-first websites for local businesses, built in days — not months.
+          See a finished preview of your new site before you pay anything.
+          Serving Ithaca, Binghamton, Syracuse &amp; Rochester.
+        </p>
+        <div class="actions">
+          <a href="/services/" class="btn-primary">See Web Design &amp; Hosting</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STRIP (v3.7: abstract tech art accent) -->
+  <div class="tech-strip" aria-hidden="true">
+    <img src="assets/strip-tech.webp" alt="">
+  </div>
+
+  <!-- SERVICES (main block, restructured 2026-12-02: services lead, products moved to /products/) -->
+  <section id="services" class="section">
+    <h2>Services</h2>
+    <p class="section-intro">
+      Done-for-you services for local businesses, podcasters, and music creators.
+      You bring the business, the voice, or the song — we hand back a finished
+      website or video, ready to publish.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <span class="badge">For Local Businesses</span>
+        <a href="/services/"><h3>Web Design &amp; Hosting</h3></a>
+        <p>
+          Fast, mobile-first websites for Upstate NY small businesses.<br>
+          • Launch from $299 — see the finished site before you pay<br>
+          • Hosting, security &amp; updates handled from $29/mo<br>
+          • Serving Ithaca, Binghamton, Syracuse &amp; Rochester
+        </p>
+        <p class="cta"><a href="/services/">See pricing &amp; samples →</a></p>
+      </div>
+
+      <div class="card">
+        <span class="badge">For Podcasters</span>
+        <h3>Podcast to MV</h3>
+        <p>
+          Your podcast, as a show people can watch. We turn your episodes into
+          full videos for YouTube and cut the best moments into short clips —
+          you keep recording, the video side is handled.<br>
+          • Full-episode video versions<br>
+          • Short clips for Shorts &amp; social<br>
+          • Titles, thumbnails &amp; descriptions included<br>
+          • You own everything we make for you
+        </p>
+        <p class="cta"><a href="#contact">Ask for a sample from your own episode →</a></p>
+      </div>
+
+      <div class="card card-wide">
+        <span class="badge">For Music Creators</span>
+        <h3>Suno to MV</h3>
+        <p>
+          You made the song — now give it a video worth sharing. Send us your
+          track and lyrics, and we build a full music video around it: a story,
+          characters, and subtitles, ready for YouTube. One example, made from
+          a single song:
+        </p>
+        <div class="video-embed">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/gMbGbdCoE70?si=R0wUzRrTOYYsOCv_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="video-caption">“Warm Again” — RootBro · full music video, made from one mp3 + lyrics</p>
+        <p class="cta"><a href="#contact">Turn your song into a video →</a></p>
+      </div>
+
+      <div class="card">
+        <span class="badge">For Local Businesses</span>
+        <h3>Business Promo Video</h3>
+        <p>
+          A short promo video for your business, made from your photos and
+          footage — ready for your website, Google profile, and social channels.<br>
+          • 30–60 seconds<br>
+          • English or bilingual versions<br>
+          • Website &amp; social ready
+        </p>
+        <p class="cta"><a href="#contact">Ask about a promo for your business →</a></p>
+      </div>
+
+    </div>
+
+  </section>
+
+  </div><!-- /panel-services -->
+
+  <!-- PRODUCTS PANEL (v3.6: shown by the Services / Products switch) -->
+  <div id="panel-products" class="panel" hidden>
+
+  <!-- VISUAL BAND (v3.7: abstract tech art, panel on the image — introduces Products) -->
+  <div class="band-wrap">
+    <figure class="visual-band">
+      <img src="assets/band-stream.webp" alt="Abstract streams of light and data flowing across a digital network">
+      <figcaption class="band-panel">
+        <span class="badge">From the Same Studio</span>
+        <h3>Software, ready to use today</h3>
+        <p>
+          The studio behind sites like this also publishes its own apps and
+          books — software and books you can buy and use today, under the
+          RootBro Software brand.
+        </p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- PRODUCTS (v3.5: same page as Services, below them — condensed cards from /products/) -->
   <section id="products" class="section">
     <h2>Products</h2>
     <p class="section-intro">
-      We build lightweight AI tools that help users communicate, write, organize knowledge,
-      learn languages, and create content with more control over their workflow.
+      Software and books you can buy and use today — built by AIBC International LLC
+      and published under the RootBro Software brand.
     </p>
 
-    <h3 class="subheading">Available Products</h3>
     <div class="grid">
 
       <div class="card">
         <span class="badge">Available</span>
-        <a href="/s-medear/"><h3>MedEar Medical Interpreter</h3></a>
+        <a href="https://apps.apple.com/us/app/medear-spanish/id6776947808"><h3>MedEar Medical Interpreter</h3></a>
         <p>
-          Bilingual medical communication assistant for Spanish-speaking patients.<br>
-          • English ↔ Spanish medical support<br>
-          • Doctor visit recording and transcription<br>
-          • Medical term recognition and explanation<br>
-          • Patient question guidance<br>
-          • Offline phrase support
+          Bilingual medical communication assistant for Spanish-speaking patients
+          in the U.S. — English ↔ Spanish support, doctor visit recording and
+          transcription, and offline phrases.
         </p>
+        <p class="cta">
+          <a href="https://apps.apple.com/us/app/medear-spanish/id6776947808">App Store</a> ·
+          <a href="https://play.google.com/store/apps/details?id=com.aibcinternational.medear.spanish">Google Play</a> ·
+          <a href="https://aibcusa.com/s-medear/">Details</a>
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Live on the App Store</span>
+        <a href="https://apps.apple.com/us/app/japan-interpreter/id6824141401"><h3>Japan Interpreter</h3></a>
+        <p>
+          A translation companion for English-speaking travelers in Japan —
+          voice &amp; text translation for real travel situations, from the team
+          behind japanmust.com.
+        </p>
+        <p class="cta">
+          <a href="https://apps.apple.com/us/app/japan-interpreter/id6824141401">Download on the App Store</a> ·
+          <a href="https://japanmust.com">japanmust.com</a>
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://www.amazon.com/dp/B0FD711HJ2"><h3>Books — Tianlan Young &amp; Dr RootBro</h3></a>
+        <p>
+          Eastern wisdom, retold for modern Western life —
+          <em>Chinese Wisdom of Life and Leadership</em>,
+          <em>The Simplest Commentary on the Tao Te Ching</em>, and
+          <em>Marriage Confusion</em>, in English, Chinese &amp; Japanese.
+        </p>
+        <p class="cta"><a href="https://www.amazon.com/dp/B0FD711HJ2">Browse on Amazon →</a></p>
       </div>
 
       <div class="card">
         <span class="badge">Available</span>
         <a href="https://rootbro.com/srt"><h3>SRT Studio</h3></a>
         <p>
-          Subtitle and transcript tools for creators, educators, and course makers.<br>
-          • MP3 to SRT workflow<br>
-          • Song subtitle editing support<br>
-          • Batch subtitle pipeline<br>
-          • Creator productivity tools
-        </p>
-      </div>
-
-      <div class="card">
-        <span class="badge">Available</span>
-        <a href="https://rootbro.com/ai-draft"><h3>AI-Draft for Microsoft Word</h3></a>
-        <p>
-          AI writing assistant for Microsoft Word.<br>
-          • Rewrite, summarize, translate, and draft<br>
-          • Bring Your Own Key (OpenAI & Gemini)<br>
-          • Privacy-first workflow<br>
-          • Windows, Mac, and Word Online support
-        </p>
-      </div>
-
-      <div class="card">
-        <span class="badge">Available</span>
-        <a href="https://rootbro.com/docs-ai"><h3>AI-Draft for Google Docs™</h3></a>
-        <p>
-          Lightweight AI writing assistant for Google Docs™.<br>
-          • Rewrite, translate, and summarize<br>
-          • Uses user-controlled API keys<br>
-          • Designed for simple document workflows<br>
-          • No unnecessary complexity
+          Subtitle and transcript tools for creators, educators, and course
+          makers — MP3 to SRT, song subtitle editing, and batch pipelines.
         </p>
       </div>
 
@@ -395,47 +1069,75 @@
         <span class="badge">Available</span>
         <h3>AI Keeper – Chrome Extension</h3>
         <p>
-          Local AI knowledge capture for researchers and creators.<br>
-          • Save useful AI responses<br>
-          • Organize knowledge locally<br>
-          • Export to CSV, Markdown, or spreadsheets<br>
-          • Built for personal knowledge management
+          Local AI knowledge capture for researchers and creators — save useful
+          AI responses, organize knowledge locally, and export to CSV or Markdown.
         </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://rootbro.com/shanghan"><h3>Shanghan Lun</h3></a>
+        <p>
+          The classic Chinese medical text, organized for study — the original
+          passages, the formulas, and study notes, all in one place.
+          A Chinese-language resource.
+        </p>
+        <p class="cta"><a href="https://rootbro.com/shanghan">Open the Library →</a></p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://rootbro.com/body-relief"><h3>Body Relief</h3></a>
+        <p>
+          Tap where it hurts on a body diagram and find the acupoints that
+          match — each point shown with a clear illustration and a
+          plain-language explanation.
+        </p>
+        <p class="cta"><a href="https://rootbro.com/body-relief">Try Body Relief →</a></p>
+      </div>
+
+      <div class="card">
+        <span class="badge">Available</span>
+        <a href="https://www.etsy.com/listing/4630154609"><h3>One Page a Day — Grade 1 Workbook</h3></a>
+        <p>
+          A full school year of daily practice for first graders — one page a
+          day, five minutes a day: math, phonics, and handwriting that follow
+          the school curriculum, with a scan-to-listen audio for every day.
+        </p>
+        <p class="cta"><a href="https://www.etsy.com/listing/4630154609">See it on Etsy →</a></p>
       </div>
 
     </div>
 
-    <h3 class="subheading">Products in Development</h3>
-    <div class="grid">
+    <p class="panel-more"><a href="/products/" class="btn-outline">See All Products &amp; Details</a></p>
+  </section>
 
-      <div class="card">
-        <span class="badge">In Development</span>
-        <h3>Language Learning Tools</h3>
-        <p>
-          AI-assisted tools for bilingual learning, vocabulary practice,
-          pronunciation support, and personalized study workflows.
-        </p>
-      </div>
+  </div><!-- /panel-products -->
 
-      <div class="card">
-        <span class="badge">In Development</span>
-        <h3>Voice Technology Tools</h3>
-        <p>
-          Voice tools for narration support, multilingual speech workflows,
-          and educational media production.
-        </p>
-      </div>
+  <!-- SHOWCASE (v3.7: v2 demo screenshots as small supporting figures, low on the page) -->
+  <section class="section showcase" style="padding-top: 24px;">
+    <h2>Recent Local Launches</h2>
+    <p class="section-intro">
+      Sample websites built for the kinds of businesses we serve across
+      Upstate New York.
+    </p>
 
-      <div class="card">
-        <span class="badge">In Development</span>
-        <h3>Knowledge Management Systems</h3>
-        <p>
-          Practical systems for capturing, organizing, and reusing AI-assisted
-          research, notes, and structured knowledge.
-        </p>
-      </div>
+    <div class="showcase-grid">
+      <figure class="hero-figure">
+        <img src="assets/showcase-law-v2.png" alt="Sample website redesign for a local law firm">
+      </figure>
 
+      <figure class="hero-figure">
+        <img src="assets/showcase-auto-v2.png" alt="Sample website redesign for a local auto repair shop">
+      </figure>
     </div>
+
+    <figure class="duo-figure">
+      <div class="duo-imgs">
+        <img src="assets/showcase-law-mobile-v2.png" alt="Law firm sample redesign on a phone">
+        <img src="assets/showcase-auto-mobile-v2.png" alt="Auto repair shop sample redesign on a phone">
+      </div>
+    </figure>
   </section>
 
   <!-- ABOUT -->
@@ -481,6 +1183,7 @@
       <p><strong>Company:</strong> AIBC International LLC</p>
       <p><strong>Location:</strong> New York, United States</p>
       <p><strong>General:</strong> <a href="mailto:admin@aibcusa.com">admin@aibcusa.com</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+16072168520">(607) 216-8520</a></p>
       <p><strong>Website:</strong> <a href="https://aibcusa.com">https://aibcusa.com</a></p>
       <p><strong>Software Brand:</strong> <a href="https://rootbro.com">https://rootbro.com</a></p>
     </div>
@@ -489,8 +1192,39 @@
   <footer>
     © 2026 AIBC International LLC. All rights reserved.
     <a href="privacy.html">Privacy Policy</a>
-    <a href="support.html">Support</a
+    <a href="support.html">Support</a>
   </footer>
+
+  <script>
+    (function () {
+      var btnServices = document.getElementById("btn-services");
+      var btnProducts = document.getElementById("btn-products");
+      var panelServices = document.getElementById("panel-services");
+      var panelProducts = document.getElementById("panel-products");
+
+      function showPanel(which) {
+        var services = which === "services";
+        panelServices.hidden = !services;
+        panelProducts.hidden = services;
+        panelServices.classList.toggle("active", services);
+        panelProducts.classList.toggle("active", !services);
+        btnServices.setAttribute("aria-pressed", services ? "true" : "false");
+        btnProducts.setAttribute("aria-pressed", services ? "false" : "true");
+      }
+
+      btnServices.addEventListener("click", function () { showPanel("services"); });
+      btnProducts.addEventListener("click", function () { showPanel("products"); });
+
+      var navServices = document.querySelector('.nav a[href="#services"]');
+      if (navServices) {
+        navServices.addEventListener("click", function () { showPanel("services"); });
+      }
+
+      if (window.location.hash === "#show-products") {
+        showPanel("products");
+      }
+    })();
+  </script>
 
 </body>
 </html>
