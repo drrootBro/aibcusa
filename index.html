@@ -467,6 +467,84 @@
       transform: rotate(-0.5deg);
     }
 
+    /* AI ASSISTANT (v2, 2026-12-04: live receptionist module on the homepage) */
+    .assistant {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 84px 10%;
+    }
+
+    .assistant-inner {
+      max-width: 780px;
+      margin: auto;
+    }
+
+    .assistant h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.4vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    .assistant p {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--text-body);
+      max-width: 640px;
+    }
+
+    .assistant ul {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--text-body);
+    }
+
+    .assistant ul li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    .assistant .actions {
+      margin-top: 30px;
+      align-items: center;
+    }
+
+    .assistant .btn-primary {
+      font-size: 1.05rem;
+      padding: 16px 34px;
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+
+    .assistant .plan-note {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .assistant .plan-note a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .assistant .plan-note a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     /* MOBILE SAMPLES FIGURE (v3.4: real demo screenshots, phone view) */
     .duo-figure {
       margin: 26px 0 0;
@@ -984,6 +1062,33 @@
 
   </section>
 
+  <!-- AI ASSISTANT (v2, 2026-12-04: the 24/7 receptionist, live on this page) -->
+  <section id="assistant" class="assistant">
+    <div class="assistant-inner">
+      <span class="badge">Live on this page</span>
+      <h2>AI Assistant</h2>
+      <p>
+        This is the receptionist from our Growth plan, working right here on
+        our own homepage. It answers visitors day and night — nights and
+        weekends included — in English, Spanish, or Chinese. While you're
+        busy or closed, it gives instant quotes for common jobs and collects
+        the customer's phone number, so you can call back and close the job.
+        Nothing slips through, and you don't lift a finger.
+      </p>
+      <ul>
+        <li>Answers 24/7 — your customers always reach someone</li>
+        <li>English, Spanish &amp; Chinese, by voice or by typing</li>
+        <li>Takes a name and number when you're busy, so no lead is lost</li>
+      </ul>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="assistant-talk-btn">Talk to our 24/7 receptionist</button>
+      </div>
+      <p class="plan-note">
+        Included with <a href="/services/">Growth + 24/7 Virtual Receptionist</a> — $79/mo.
+      </p>
+    </div>
+  </section>
+
   </div><!-- /panel-services -->
 
   <!-- PRODUCTS PANEL (v3.6: shown by the Services / Products switch) -->
@@ -1223,6 +1328,33 @@
       if (window.location.hash === "#show-products") {
         showPanel("products");
       }
+    })();
+  </script>
+
+  <!-- AI ASSISTANT WIDGET (v2, 2026-12-04) -->
+  <script>
+    // Receptionist backend (Cloudflare Worker).
+    // TODO(deploy): replace the placeholder below with the real Worker URL,
+    // e.g. "https://aibc-receptionist.<your-account>.workers.dev".
+    // Opened as a local file (file://), the widget runs in offline mock
+    // mode automatically, so this page can be previewed anywhere.
+    window.AIBC_AGENT_API = (window.location.protocol === "file:")
+      ? ""
+      : "https://aibc-receptionist.YOUR-ACCOUNT.workers.dev";
+  </script>
+  <script src="assets/widget.js"></script>
+  <script>
+    (function () {
+      var talkBtn = document.getElementById("assistant-talk-btn");
+      if (!talkBtn) return;
+      talkBtn.addEventListener("click", function () {
+        if (window.AIBC_AGENT && typeof window.AIBC_AGENT.open === "function") {
+          window.AIBC_AGENT.open();
+        } else {
+          var floatBtn = document.getElementById("aibc-agent-btn");
+          if (floatBtn) floatBtn.click();
+        }
+      });
     })();
   </script>
 
