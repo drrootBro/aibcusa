@@ -272,7 +272,7 @@
       color: var(--primary);
     }
 
-    /* VIEW TOGGLE (restored v3.6: Microsoft-style Services / Products switch) */
+    /* SECTION SWITCH (v3.3: same pill styling; the buttons are scroll anchors now) */
     .toggle-wrap {
       max-width: 1180px;
       margin: 54px auto 0;
@@ -316,24 +316,9 @@
       outline-offset: 2px;
     }
 
-    .panel[hidden] {
-      display: none;
-    }
+    /* v3.3: Services and Products sections are always on the page —
+       nothing is ever hidden; the Hero switch only scrolls. */
 
-    .panel.active {
-      animation: panel-in 0.45s ease both;
-    }
-
-    @keyframes panel-in {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
 
     /* HERO TYPE (v3.6: lead line + quieter second paragraph) */
     .hero .hero-lead {
@@ -956,7 +941,7 @@
         </p>
       </div>
 
-      <!-- VIEW TOGGLE (restored v3.6: same-page Services / Products switch) -->
+      <!-- SECTION SWITCH (v3.3, CEO final: buttons scroll to the always-visible sections below) -->
       <div class="toggle-wrap">
         <div class="toggle" role="group" aria-label="Show services or products">
           <button type="button" id="btn-services" aria-pressed="true">Services</button>
@@ -993,7 +978,7 @@
     </div>
   </section>
 
-  <!-- SERVICES PANEL (v3.6: default view of the Services / Products switch) -->
+  <!-- SERVICES SECTION (v3.3: always on the page, never hidden) -->
   <div id="panel-services" class="panel active">
 
   <!-- WEB OFFER (v3.4: bright feature block — replaces the dark promo band) -->
@@ -1091,8 +1076,8 @@
 
   </div><!-- /panel-services -->
 
-  <!-- PRODUCTS PANEL (v3.6: shown by the Services / Products switch) -->
-  <div id="panel-products" class="panel" hidden>
+  <!-- PRODUCTS SECTION (v3.3: always on the page, never hidden) -->
+  <div id="panel-products" class="panel">
 
   <!-- VISUAL BAND (v3.7: abstract tech art, panel on the image — introduces Products) -->
   <div class="band-wrap">
@@ -1300,55 +1285,43 @@
     <a href="support.html">Support</a>
   </footer>
 
+  <!-- SECTION SCROLL (v3.3, 2026-12-04): CEO final call — no panel
+       switching. Services and Products both live on this page, always
+       visible; the Hero switch and the header nav are scroll anchors. -->
   <script>
     (function () {
       var btnServices = document.getElementById("btn-services");
       var btnProducts = document.getElementById("btn-products");
-      var panelServices = document.getElementById("panel-services");
-      var panelProducts = document.getElementById("panel-products");
-
-      function showPanel(which) {
-        var services = which === "services";
-        panelServices.hidden = !services;
-        panelProducts.hidden = services;
-        panelServices.classList.toggle("active", services);
-        panelProducts.classList.toggle("active", !services);
-        btnServices.setAttribute("aria-pressed", services ? "true" : "false");
-        btnProducts.setAttribute("aria-pressed", services ? "false" : "true");
-      }
-
-      btnServices.addEventListener("click", function () { showPanel("services"); });
-      btnProducts.addEventListener("click", function () { showPanel("products"); });
-
-      var navServices = document.querySelector('.nav a[href="#services"]');
-      if (navServices) {
-        navServices.addEventListener("click", function () { showPanel("services"); });
-      }
-
-      if (window.location.hash === "#show-products") {
-        showPanel("products");
-      }
-    })();
-  </script>
-
-  <!-- NAV WIRING (v3.2, 2026-12-04): header "Products" activates the Products
-       panel and scrolls to the switch — it no longer leaves this page for
-       /products/. Header "Services" activation is handled by the switch
-       script above (v2 behaviour, restored verbatim). -->
-  <script>
-    (function () {
-      var navProducts = document.querySelector('.nav a[href="#show-products"]');
-      if (!navProducts) return;
-      navProducts.addEventListener("click", function (event) {
-        event.preventDefault();
-        var btnProducts = document.getElementById("btn-products");
-        if (btnProducts) btnProducts.click();
-        var toggle = document.querySelector(".toggle-wrap");
-        if (toggle) toggle.scrollIntoView({ behavior: "smooth", block: "center" });
-        if (window.history && window.history.pushState) {
-          window.history.pushState(null, "", "#show-products");
+      var sections = {
+        services: document.getElementById("panel-services"),
+        products: document.getElementById("panel-products")
+      };
+      function activate(which, scroll) {
+        btnServices.setAttribute("aria-pressed", which === "services" ? "true" : "false");
+        btnProducts.setAttribute("aria-pressed", which === "products" ? "true" : "false");
+        if (scroll && sections[which]) {
+          sections[which].scrollIntoView({ behavior: "smooth", block: "start" });
         }
-      });
+      }
+      btnServices.addEventListener("click", function () { activate("services", true); });
+      btnProducts.addEventListener("click", function () { activate("products", true); });
+      function wireNav(selector, which, hash) {
+        var link = document.querySelector(selector);
+        if (!link) return;
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          activate(which, true);
+          if (window.history && window.history.pushState) {
+            window.history.pushState(null, "", hash);
+          }
+        });
+      }
+      wireNav('.nav a[href="#services"]', "services", "#services");
+      wireNav('.nav a[href="#show-products"]', "products", "#show-products");
+      if (window.location.hash === "#show-products") {
+        activate("products", false);
+        if (sections.products) sections.products.scrollIntoView({ block: "start" });
+      }
     })();
   </script>
 
