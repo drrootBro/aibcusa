@@ -653,6 +653,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     }
     if ((phone || email) && !done) {
       var nm = all.match(/\b(?:my name is|i'm|i am|this is|me llamo|soy)\s+([A-Z][a-z]+)/i);
+      if (!nm) { var adj = String(userText).match(/([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s*[,:]?\s*(?=\+?\(?\d)/); if (adj) nm = [null, adj[1]]; }
       var lead = { name: nm ? nm[1] : PENDING_NAME, contact: (email ? email[0] : phone[0]).trim(), need: (userText.replace(PHONE_RE, "").replace(EMAIL_RE, "").replace(/[^A-Za-z\u00C0-\u024F\u4e00-\u9fff]/g, "").length > 3 ? userText.slice(0, 140) : "Callback request"), business: BIZ.name };
       return (es ? "¡Gracias! He anotado su número. " + BIZ.name + " le llamará pronto."
                  : "Thank you! I've noted your number — someone from " + BIZ.name + " will call you back shortly.") + " [[LEAD " + JSON.stringify(lead) + "]]";
@@ -1024,23 +1025,25 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     } catch (e) { /* no audio available — text still shown */ }
   }
 
-  // Every captured lead is emailed to the AIBC inbox (FormSubmit relay),
-  // whatever the chat mode, so nothing stays stuck in the visitor's browser.
-  // Leads from client demo/preview pages are tagged with that business name
-  // (it means the owner tried the demo). Skipped on file:// test pages.
-  var LEAD_EMAIL = window.AIBC_LEAD_EMAIL || "admin@aibcusa.com";
+  // Every captured lead is emailed to the AIBC inbox through Web3Forms
+  // (access key below is public by design; it only sends to the inbox it
+  // was created for, admin@aibcusa.com). FormSubmit was down (HTTP 521) on
+  // 2026-12-06, so it was replaced. Leads from client demo/preview pages
+  // are tagged with that business name (the owner tried the demo).
+  // Skipped on file:// test pages.
+  var LEAD_KEY = window.AIBC_LEAD_KEY || "84866c42-b625-424d-8162-0e9cf9147ba9";
   function emailLead(lead) {
-    if (!/^https?:$/.test(location.protocol) || !LEAD_EMAIL) return;
+    if (!/^https?:$/.test(location.protocol) || !LEAD_KEY) return;
     var where = BIZ ? ("DEMO " + BIZ.name) : "aibcusa.com";
     var talk = history.slice(-8).map(function (m) { return (m.role === "user" ? "Visitor: " : "Receptionist: ") + String(m.content).replace(/\s*\[\[[^\]]*\]\]/g, ""); }).join("\n");
     try {
-      fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: "New lead from the receptionist (" + where + "): " + (lead.name || "visitor"),
-          _template: "box",
-          _captcha: "false",
+          access_key: LEAD_KEY,
+          subject: "New lead from the receptionist (" + where + "): " + (lead.name || "visitor"),
+          from_name: "AIBC Website Receptionist",
           Name: lead.name || "",
           Contact: lead.contact || "",
           Need: lead.need || "",
