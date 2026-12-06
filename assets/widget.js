@@ -948,9 +948,39 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     } catch (e) { /* no audio available — text still shown */ }
   }
 
+  // Every captured lead is emailed to the AIBC inbox (FormSubmit relay),
+  // whatever the chat mode, so nothing stays stuck in the visitor's browser.
+  // Leads from client demo/preview pages are tagged with that business name
+  // (it means the owner tried the demo). Skipped on file:// test pages.
+  var LEAD_EMAIL = window.AIBC_LEAD_EMAIL || "admin@aibcusa.com";
+  function emailLead(lead) {
+    if (!/^https?:$/.test(location.protocol) || !LEAD_EMAIL) return;
+    var where = BIZ ? ("DEMO " + BIZ.name) : "aibcusa.com";
+    var talk = history.slice(-8).map(function (m) { return (m.role === "user" ? "Visitor: " : "Receptionist: ") + String(m.content).replace(/\s*\[\[[^\]]*\]\]/g, ""); }).join("\n");
+    try {
+      fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "New lead from the receptionist (" + where + "): " + (lead.name || "visitor"),
+          _template: "box",
+          _captcha: "false",
+          Name: lead.name || "",
+          Contact: lead.contact || "",
+          Need: lead.need || "",
+          Source: where,
+          Page: location.href,
+          Time: (function () { try { return new Date().toLocaleString("en-US", { timeZone: "America/New_York" }) + " ET"; } catch (e) { return new Date().toString(); } })(),
+          Conversation: talk
+        })
+      }).catch(function () {});
+    } catch (e) { /* never break the chat over email */ }
+  }
+
   function saveLead(lead) {
     var card = addMsg("📋 Lead captured\nName: " + (lead.name || "—") + "\nContact: " + (lead.contact || "—") + "\nNeed: " + (lead.need || "—") + "\nThe " + (BIZ ? BIZ.name : "AIBC") + " team will follow up shortly." + (BIZ ? "\n(Demo — on your live site this goes straight to your phone.)" : ""), "lead");
     try { card.scrollIntoView(); } catch (e) { /* not supported everywhere */ }
+    emailLead(lead);
     if (!MOCK && API) {
       fetch(API + "/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }).catch(function () {});
     } else {
