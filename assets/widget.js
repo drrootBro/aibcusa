@@ -622,6 +622,9 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
   var callState = "idle";
   var ringTimer = null, ringTick = null, ringResolve = null, ringEl = null;
   var pendingText = null; // visitor typed while the owner was ringing
+  var askDirect = false;  // opened via AIBCReceptionist.ask(): a question is
+                          // already on the table, so beginCall must skip the
+                          // ring/greeting — the answer is the only voice.
   var lastLang = null;    // visitor's language once they speak ('zh'|'vi'|'en')
 
   function emitRing(phase, kind) {
@@ -680,10 +683,17 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
   };
   // Public hook for page-embedded entry points (v4 homepage hero demo
   // card): open() opens the panel; ask(text) opens it and sends text
-  // through the normal send path, exactly as if the visitor typed it.
+  // through the normal send path, exactly as if the visitor typed it —
+  // except the greeting NEVER plays on this path: the chip already put
+  // a question on the table, so the answer must be the first and only
+  // voice (a spoken self-introduction colliding with the answer is
+  // exactly the bug this guards against).
   window.AIBCReceptionist = {
     open: function () { window.AIBC_AGENT.open(); },
     ask: function (text) {
+      askDirect = true;   // beginCall() (fired by open) skips ring + greeting
+      cancelRing();       // a ring an earlier click started dies silently
+      stopSpeaking();     // a greeting already playing is cut, not overlapped
       window.AIBC_AGENT.open();
       sendUser(text);
     },
@@ -698,7 +708,33 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
   function flushPending() {
     if (pendingText) { var p = pendingText; pendingText = null; processUser(p); }
   }
+  /* Silence whatever voice is currently playing (prerecorded clip or
+   * live synth). Used by the ask() path so its answer never overlaps a
+   * greeting an earlier open in the same gesture may have started. */
+  function stopSpeaking() {
+    if (currentAudio) { try { currentAudio.pause(); } catch (e) { /* ignore */ } currentAudio = null; }
+    if (typeof window !== "undefined" && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+  }
+  /* Abandon an in-progress ring WITHOUT resolving it: the beginCall /
+   * startTransfer promise simply never settles, so no owner-hello or
+   * handoff line is posted or spoken. Used when ask() takes over
+   * mid-ring — the question on the table outranks the ring. */
+  function cancelRing() {
+    if (callState !== "ringing") return;
+    if (ringTimer) clearTimeout(ringTimer);
+    if (ringTick) clearInterval(ringTick);
+    ringTimer = ringTick = null;
+    if (ringEl) { ringEl.remove(); ringEl = null; }
+    ringResolve = null;
+    callState = "ai";
+  }
   function beginCall() {
+    if (askDirect) {
+      // Opened via ask(): question already on the table — no ring, no
+      // greeting (neither posted nor spoken); the answer stands alone.
+      callState = "ai";
+      return;
+    }
     if (AIBC_AGENT_CONFIG.mode === "human_first") {
       startRing("initial").then(function (answered) {
         if (answered) {
