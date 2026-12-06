@@ -131,6 +131,11 @@
     footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     footer a{text-decoration:underline;text-underline-offset:3px}
     footer .fl{display:flex;gap:18px;flex-wrap:wrap}
+    footer .prods{width:100%;border-top:1px solid #E6E3DC;padding-top:22px;margin-top:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    footer .prods b{color:var(--ink);font-weight:700;margin-right:6px}
+    footer .prods a{text-decoration:none;background:#F4F2EE;color:var(--ink);padding:7px 13px;border-radius:999px;font-weight:500;font-size:13px}
+    footer .prods a:hover{background:#ECE8E0}
+    footer .prods a.all{background:none;color:var(--accent2);font-weight:600;padding-left:4px}
     /* responsive */
     @media (max-width:1000px){
       .links{display:none}
@@ -320,6 +325,16 @@
 <footer><div class="wrap">
   <span>© 2026 AIBC International LLC · Ithaca, New York</span>
   <span class="fl"><a href="/services/">Web design &amp; hosting</a><a href="/products/">Products by RootBro Software</a><a href="privacy.html">Privacy Policy</a><a href="support.html">Support</a></span>
+  <div class="prods"><b>Our own products</b>
+    <a href="https://apps.apple.com/us/app/medear-spanish/id6776947808" rel="noopener">MedEar Medical Interpreter</a>
+    <a href="https://apps.apple.com/us/app/japan-interpreter/id6824141401" rel="noopener">Japan Interpreter</a>
+    <a href="https://rootbro.com/srt" rel="noopener">SRT Studio</a>
+    <a href="https://rootbro.com/shanghan" rel="noopener">Shanghan Lun</a>
+    <a href="https://rootbro.com/body-relief" rel="noopener">Body Relief</a>
+    <a href="https://www.amazon.com/dp/B0FD711HJ2" rel="noopener">Books</a>
+    <a href="https://www.etsy.com/listing/4630154609" rel="noopener">Grade 1 Workbook</a>
+    <a class="all" href="/products/">All products →</a>
+  </div>
 </div></footer>
 
 <script>
