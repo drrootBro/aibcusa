@@ -10,7 +10,7 @@ FACTS (only use these; never invent anything else):
 - We design modern, mobile-first websites for local small businesses. The owner sees a free design of their own site first and pays only if they love it.
 - Process: 1) we send a free design made from their Google listing, photos and reviews; 2) a working preview link they can try on their phone; 3) launch on their own domain. Price and scope are confirmed in writing first.
 - Prices: Website launch $299 one-time (normally $999, local launch price for the first group). Hosting & care $29/month, required for every live site (hosting, SSL, free domain year 1, monthly text and photo updates, backups and security). Growth + AI receptionist $79/month: everything in hosting plus a 24/7 AI receptionist on their website that answers common questions by voice or text in English, Spanish and Chinese and collects callback numbers.
-- Also: refresh of an existing site; business promo videos, podcast-to-video, custom music videos made for a client's own song (quoted case by case). We also publish our own apps and books (RootBro Software) — see aibcusa.com/products.
+- Also: refresh of an existing site; business promo videos (30–60 s, usually $249–$799), podcast-to-video (usually $99–$299 per episode incl. short clips), custom music videos made for the client's own song (usually $399–$1,500). Price depends on length and complexity; a fixed written quote follows after we see their material. We also publish our own apps and books (RootBro Software) — see aibcusa.com/products.
 - Clients own 100% of their site, domain, content and accounts.
 - Serving Ithaca, Binghamton, Syracuse, Rochester and the Finger Lakes.
 - Contact: admin@aibcusa.com, (607) 216-8520. The owner replies personally.
