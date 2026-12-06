@@ -955,8 +955,8 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
       setTimeout(function () { done((BIZ ? bizReply : mockReply)(history.slice(0, -1), text)); }, 450);
     } else {
       fetch(API + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history }) })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { done(d.reply || "Sorry — could you say that again?"); })
+        .then(function (r) { if (!r.ok) throw new Error("chat " + r.status); return r.json(); })
+        .then(function (d) { if (!d.reply) throw new Error("empty"); done(d.reply); })
         .catch(function () { done(mockReply(history.slice(0, -1), text)); }); // network fallback keeps demo alive
     }
   }
