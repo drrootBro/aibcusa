@@ -272,7 +272,7 @@
       outline-offset: 2px;
     }
 
-    /* RECEPTIONIST DEMO SECTION (v4.1: first section below the hero.
+    /* RECEPTIONIST DEMO SECTION (v4.4: below the Services section.
        v4.2: full-width band; the card is a fluid container —
        min(94vw, 1760px) — centered in the band with a centered
        composition, scaling with the viewport instead of sitting in a
@@ -448,13 +448,13 @@
       box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
     }
 
+    /* v4.4: card images are full desktop hero renders (2560x1700) with
+       rounded corners and a thin border baked in — show at natural
+       ratio, never cropped. */
     .example-card img {
       width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      object-position: top;
+      height: auto;
       display: block;
-      border-bottom: 1px solid var(--border);
     }
 
     .example-body {
@@ -897,73 +897,8 @@
     </div>
   </main>
 
-  <!-- RECEPTIONIST DEMO (v4.1: first section below the hero) -->
-  <section class="demo-section" id="receptionist">
-    <div class="demo-card" id="receptionist-demo">
-      <h2>Try our AI receptionist</h2>
-      <p class="demo-sub">Answers common questions after hours and collects a callback number.</p>
-      <div class="demo-actions">
-        <button type="button" class="btn-accent" id="demo-talk-btn">🎤 Talk to the receptionist</button>
-        <button type="button" class="btn-outline-accent" id="demo-type-btn">Type a question</button>
-      </div>
-      <div class="demo-try">
-        <span class="try-label">Try asking</span>
-        <button type="button" class="chip" id="demo-chip">“Can I get an estimate after hours?”</button>
-      </div>
-      <p class="demo-note">
-        This is the receptionist from our <a href="#services">Growth plan</a> — it answers in English, Spanish, or Chinese, by voice or by typing.
-      </p>
-    </div>
-    <p class="demo-examples-link">
-      <a href="#examples" class="btn-outline-accent">See website examples</a>
-    </p>
-  </section>
-
-  <!-- WEBSITE EXAMPLES (v4: replaces "Recent Local Launches", moved up under the hero) -->
-  <section id="examples" class="section">
-    <h2>Website Examples</h2>
-    <p class="section-intro">
-      Sample websites built for local businesses in the Ithaca area. Open one
-      and try it on your phone — that is how your customers will see it.
-    </p>
-
-    <div class="examples-grid">
-
-      <div class="example-card">
-        <img src="assets/showcase-auto-mobile-v2.png" alt="Diane's Downtown Automotive sample website on a phone">
-        <div class="example-body">
-          <h3>Diane's Downtown Automotive</h3>
-          <p>
-            Mobile-first site for a downtown Ithaca auto repair shop — services,
-            hours, and click-to-call in the first screen a phone search sees.
-          </p>
-          <div class="example-foot">
-            <span class="site-tag">Demo site</span>
-            <a class="btn-accent" href="demos/dianes-downtown-automotive/">Open demo site</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="example-card">
-        <img src="assets/showcase-law-mobile-v2.png" alt="Guttman &amp; Reiter law firm sample website on a phone">
-        <div class="example-body">
-          <h3>Guttman &amp; Reiter</h3>
-          <p>
-            Site for an Ithaca law firm — practice areas and attorney profiles
-            up front, with click-to-call on every page.
-          </p>
-          <div class="example-foot">
-            <span class="site-tag">Demo site</span>
-            <a class="btn-accent" href="demos/guttman-and-reiter/">Open demo site</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SERVICES & PRICING -->
-  <section id="services" class="section" style="padding-top: 0;">
+  <!-- SERVICES & PRICING (v4.4: moved to directly under the hero — CEO ruling: services must not sink below the receptionist demo) -->
+  <section id="services" class="section">
     <h2>Services</h2>
     <p class="section-intro">
       Websites and an after-hours receptionist for local businesses, plus
@@ -1053,6 +988,71 @@
         </div>
         <p class="video-caption">“Warm Again” — RootBro · full music video, made from one mp3 + lyrics</p>
         <p class="cta"><a href="#contact">Turn your song into a video →</a></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RECEPTIONIST DEMO (v4.4: sits below Services & pricing; See-website-examples link stays with the card) -->
+  <section class="demo-section" id="receptionist">
+    <div class="demo-card" id="receptionist-demo">
+      <h2>Try our AI receptionist</h2>
+      <p class="demo-sub">Answers common questions after hours and collects a callback number.</p>
+      <div class="demo-actions">
+        <button type="button" class="btn-accent" id="demo-talk-btn">🎤 Talk to the receptionist</button>
+        <button type="button" class="btn-outline-accent" id="demo-type-btn">Type a question</button>
+      </div>
+      <div class="demo-try">
+        <span class="try-label">Try asking</span>
+        <button type="button" class="chip" id="demo-chip">“Can I get an estimate after hours?”</button>
+      </div>
+      <p class="demo-note">
+        This is the receptionist from our <a href="#services">Growth plan</a> — it answers in English, Spanish, or Chinese, by voice or by typing.
+      </p>
+    </div>
+    <p class="demo-examples-link">
+      <a href="#examples" class="btn-outline-accent">See website examples</a>
+    </p>
+  </section>
+
+  <!-- WEBSITE EXAMPLES (v4: replaces "Recent Local Launches"; v4.4: below the receptionist demo, cards use new designed graphics) -->
+  <section id="examples" class="section">
+    <h2>Website Examples</h2>
+    <p class="section-intro">
+      Sample websites built for local businesses in the Ithaca area. Open one
+      and try it on your phone — that is how your customers will see it.
+    </p>
+
+    <div class="examples-grid">
+
+      <div class="example-card">
+        <img src="assets/showcase-auto-designed.png" alt="Diane's Downtown Automotive sample website — desktop home page">
+        <div class="example-body">
+          <h3>Diane's Downtown Automotive</h3>
+          <p>
+            Mobile-first site for a downtown Ithaca auto repair shop — services,
+            hours, and click-to-call in the first screen a phone search sees.
+          </p>
+          <div class="example-foot">
+            <span class="site-tag">Demo site</span>
+            <a class="btn-accent" href="demos/dianes-downtown-automotive/">Open demo site</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <img src="assets/showcase-law-designed.png" alt="Guttman &amp; Reiter law firm sample website — desktop home page">
+        <div class="example-body">
+          <h3>Guttman &amp; Reiter</h3>
+          <p>
+            Site for an Ithaca law firm — practice areas and attorney profiles
+            up front, with click-to-call on every page.
+          </p>
+          <div class="example-foot">
+            <span class="site-tag">Demo site</span>
+            <a class="btn-accent" href="demos/guttman-and-reiter/">Open demo site</a>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -1275,7 +1275,7 @@
         });
       }
 
-      // While the demo card below the hero is on screen, the floating
+      // While the demo card is on screen, the floating
       // receptionist button would only compete with it — hide it; bring
       // it back as soon as the card scrolls out of view.
       var card = document.getElementById("receptionist-demo");
