@@ -176,6 +176,39 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     return String(raw || "").trim();
   }
 
+  // --- Contact capture helpers (CEO test 2026-12-06: after one lead, a
+  // second number / a bare name looped into the fallback forever; spoken
+  // digits "six oh seven…" were never recognised as a phone number).
+  var NUMW = { zero: 0, oh: 0, o: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
+    cero: 0, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9,
+    "零": 0, "〇": 0, "一": 1, "幺": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9 };
+  var PHONE_RE = /(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/;
+  var EMAIL_RE = /[\w.+-]+@[\w-]+\.[\w.]+/;
+  function spokenDigits(s) {
+    s = String(s || "").replace(/[零〇一幺二两三四五六七八九]/g, function (c) { return NUMW[c]; });
+    s = s.replace(/\b(zero|oh|o|one|two|three|four|five|six|seven|eight|nine|cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b/gi, function (w) { return NUMW[w.toLowerCase()]; });
+    return s.replace(/(\d)[\s,]+(?=\d)/g, "$1");
+  }
+  function findContact(s) {
+    var n = spokenDigits(s);
+    var e = n.match(EMAIL_RE); if (e) return e[0];
+    var ph = n.match(PHONE_RE); return ph ? ph[0].trim() : "";
+  }
+  function normContact(c) { return String(c || "").toLowerCase().replace(/[^\da-z@.]/g, "").replace(/^1(?=\d{10}$)/, ""); }
+  function askedForName(a) { return /your name|your number|phone number|名字|姓名|电话|su nombre|su número/i.test(a || ""); }
+  function bareName(s) {
+    var m = String(s || "").trim().match(/^(?:(?:my name is|my name's|i'm|i am|this is|it's|name is|name:?|me llamo|soy|我叫|我是|我的名字是)\s*)?([A-Za-z][a-z'-]+(?:\s[A-Za-z][a-z'-]+)?|[一-鿿]{2,4})[.!。]?$/i);
+    if (!m) return "";
+    if (/^(yes|yeah|yep|no|nope|ok|okay|thanks|thank you|hi|hello|hey|sure|great|bye|hola|gracias|si|sí|cool|nice|what|why|how|help)$/i.test(m[1])) return "";
+    return m[1].charAt(0).toUpperCase() + m[1].slice(1);
+  }
+  var LAST_LEAD = null;   // the lead already sent in this visit
+  var PENDING_NAME = "";  // a name given before the number
+  function lastAssistantText(history) {
+    for (var i = history.length - 1; i >= 0; i--) if (history[i].role === "assistant") return history[i].content;
+    return "";
+  }
+
   function mockReply(history, userText) {
     var lang = detectLang(userText);
     var t = (userText || "").toLowerCase();
@@ -184,6 +217,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     // only — the agent's own replies contain AIBC's phone/email and must
     // never be mistaken for the visitor's contact info)
     var all = history.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; }).join("\n") + "\n" + userText;
+    all = spokenDigits(all);
     var email = all.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
     // Separators are OPTIONAL: visitors type bare digit runs
     // ("6072168520") at least as often as "607-216-8520" / "(607) 216-8520"
@@ -221,6 +255,32 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     // below scans all history, so without this guard every follow-up would
     // get the same "got your details" line again.
     var leadAlreadyDone = history.some(function (m) { return m.role === "assistant" && /I've got your details|已经记下您的信息/.test(m.content); });
+    var curContact = findContact(userText);
+    var prevA = lastAssistantText(history);
+    if (LAST_LEAD && curContact) {
+      if (normContact(curContact) === normContact(LAST_LEAD.contact)) {
+        var shown = /@/.test(curContact) ? curContact : formatPhoneDisplay(curContact);
+        if (lang === "zh") return "这个联系方式我已经记下了：" + shown + "。团队会尽快联系您，还有别的需要吗？";
+        if (lang === "es") return "Ya tengo su contacto: " + shown + ". El equipo le llamará pronto. ¿Algo más?";
+        return "I already have that: " + shown + ". The team will reach out shortly. Anything else I can help with?";
+      }
+      leadAlreadyDone = false;          // a NEW number/email: capture it too
+      lead.contact = curContact;
+    }
+    if (!curContact) {
+      var nm0 = bareName(userText);
+      if (nm0 && (askedForName(prevA) || LAST_LEAD)) {
+        if (LAST_LEAD) {
+          var upd = { name: nm0, contact: LAST_LEAD.contact, need: (LAST_LEAD.need || "") + " (name added)" };
+          if (lang === "zh") return "谢谢您，" + nm0 + "！名字我也记上了，团队会尽快联系您。 [[LEAD " + JSON.stringify(upd) + "]]";
+          return "Thanks, " + nm0 + " — I've added your name. The team will reach out shortly. [[LEAD " + JSON.stringify(upd) + "]]";
+        }
+        PENDING_NAME = nm0;
+        if (lang === "zh") return "谢谢您，" + nm0 + "！方便留一个电话或邮箱吗？团队会尽快联系您。";
+        if (lang === "es") return "¡Gracias, " + nm0 + "! ¿Cuál es el mejor teléfono o correo para contactarle?";
+        return "Thanks, " + nm0 + "! What's the best phone number or email to reach you?";
+      }
+    }
     if (lead.contact && !leadAlreadyDone) {
       var userAll = history.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; }).join("\n") + "\n" + userText;
       var nameM = userAll.match(/\b(?:my name is|i'm|i am|this is)\s+([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)/i);
@@ -230,7 +290,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
         var nameAdj = String(userText).match(/([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s*[,:]?\s*(?=\+?\(?\d)/);
         if (nameAdj) nameM = [null, nameAdj[1]];
       }
-      lead.name = nameM ? nameM[1] : (nameZh ? nameZh[1] : "Website visitor");
+      lead.name = nameM ? nameM[1] : (nameZh ? nameZh[1] : (PENDING_NAME || "Website visitor"));
       lead.need = "Interested in AIBC services (via receptionist demo)";
       // If an owner transfer was already missed in this conversation, this
       // contact info is a callback the AI promised to capture.
@@ -390,7 +450,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
       if (lang === "zh") return "可以——把您的姓名、电话和想聊的事留给我，团队会回电跟您约一个合适的时间。";
       return "Of course — leave me your name, number and what you'd like to discuss, and the team will call you back to set up a time.";
     }
-    if (/(回电|回个电话|给我打电话|打给我)/.test(userText) || /\b(call me back|callback|call back|return my call|give me a call)\b/i.test(t)) {
+    if (/(回电|回个电话|给我打电话|打给我)/.test(userText) || /\b(call me back|call me|callback|call back|return my call|give me a call|contact me|reach me)\b/i.test(t)) {
       if (lang === "zh") return "没问题——请把您的姓名和电话留给我，团队会尽快回电给您。";
       return "Absolutely — just leave me your name and phone number, and the team will call you back as soon as they can.";
     }
@@ -572,12 +632,29 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     var lang = detectLang(userText);
     var es = lang === "es";
     var all = history.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; }).join("\n") + "\n" + userText;
+    all = spokenDigits(all);
     var phone = all.match(/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
     var email = all.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
     var done = history.some(function (m) { return m.role === "assistant" && /\[ok\]|I've noted your number|anotado su número/.test(m.content); });
+    var cur = findContact(userText);
+    if (done && cur) {
+      if (LAST_LEAD && normContact(cur) === normContact(LAST_LEAD.contact))
+        return es ? "Ya tengo su número; " + BIZ.name + " le llamará pronto." : "I already have that number — someone from " + BIZ.name + " will call you back shortly.";
+      done = false; phone = null; email = null;
+      if (/@/.test(cur)) email = [cur]; else phone = [cur];
+    }
+    if (!cur) {
+      var bn = bareName(userText);
+      if (bn && (askedForName(lastAssistantText(history)) || LAST_LEAD)) {
+        if (LAST_LEAD) return (es ? "¡Gracias, " + bn + "! Anoté su nombre." : "Thanks, " + bn + " — I've added your name.") + " [[LEAD " + JSON.stringify({ name: bn, contact: LAST_LEAD.contact, need: "Name added", business: BIZ.name }) + "]]";
+        PENDING_NAME = bn;
+        return es ? "¡Gracias, " + bn + "! ¿Cuál es el mejor número para llamarle?" : "Thanks, " + bn + "! What's the best number to reach you?";
+      }
+    }
     if ((phone || email) && !done) {
       var nm = all.match(/\b(?:my name is|i'm|i am|this is|me llamo|soy)\s+([A-Z][a-z]+)/i);
-      var lead = { name: nm ? nm[1] : "", contact: (email ? email[0] : phone[0]).trim(), need: userText.slice(0, 140), business: BIZ.name };
+      if (!nm) { var adj = String(userText).match(/([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s*[,:]?\s*(?=\+?\(?\d)/); if (adj) nm = [null, adj[1]]; }
+      var lead = { name: nm ? nm[1] : PENDING_NAME, contact: (email ? email[0] : phone[0]).trim(), need: (userText.replace(PHONE_RE, "").replace(EMAIL_RE, "").replace(/[^A-Za-z\u00C0-\u024F\u4e00-\u9fff]/g, "").length > 3 ? userText.slice(0, 140) : "Callback request"), business: BIZ.name };
       return (es ? "¡Gracias! He anotado su número. " + BIZ.name + " le llamará pronto."
                  : "Thank you! I've noted your number — someone from " + BIZ.name + " will call you back shortly.") + " [[LEAD " + JSON.stringify(lead) + "]]";
     }
@@ -948,23 +1025,25 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     } catch (e) { /* no audio available — text still shown */ }
   }
 
-  // Every captured lead is emailed to the AIBC inbox (FormSubmit relay),
-  // whatever the chat mode, so nothing stays stuck in the visitor's browser.
-  // Leads from client demo/preview pages are tagged with that business name
-  // (it means the owner tried the demo). Skipped on file:// test pages.
-  var LEAD_EMAIL = window.AIBC_LEAD_EMAIL || "admin@aibcusa.com";
+  // Every captured lead is emailed to the AIBC inbox through Web3Forms
+  // (access key below is public by design; it only sends to the inbox it
+  // was created for, admin@aibcusa.com). FormSubmit was down (HTTP 521) on
+  // 2026-12-06, so it was replaced. Leads from client demo/preview pages
+  // are tagged with that business name (the owner tried the demo).
+  // Skipped on file:// test pages.
+  var LEAD_KEY = window.AIBC_LEAD_KEY || "84866c42-b625-424d-8162-0e9cf9147ba9";
   function emailLead(lead) {
-    if (!/^https?:$/.test(location.protocol) || !LEAD_EMAIL) return;
+    if (!/^https?:$/.test(location.protocol) || !LEAD_KEY) return;
     var where = BIZ ? ("DEMO " + BIZ.name) : "aibcusa.com";
     var talk = history.slice(-8).map(function (m) { return (m.role === "user" ? "Visitor: " : "Receptionist: ") + String(m.content).replace(/\s*\[\[[^\]]*\]\]/g, ""); }).join("\n");
     try {
-      fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: "New lead from the receptionist (" + where + "): " + (lead.name || "visitor"),
-          _template: "box",
-          _captcha: "false",
+          access_key: LEAD_KEY,
+          subject: "New lead from the receptionist (" + where + "): " + (lead.name || "visitor"),
+          from_name: "AIBC Website Receptionist",
           Name: lead.name || "",
           Contact: lead.contact || "",
           Need: lead.need || "",
@@ -978,6 +1057,8 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
   }
 
   function saveLead(lead) {
+    LAST_LEAD = { contact: lead.contact, name: lead.name, need: lead.need };
+    if (lead.name) PENDING_NAME = "";
     var card = addMsg("📋 Lead captured\nName: " + (lead.name || "—") + "\nContact: " + (lead.contact || "—") + "\nNeed: " + (lead.need || "—") + "\nThe " + (BIZ ? BIZ.name : "AIBC") + " team will follow up shortly." + (BIZ ? "\n(Demo — on your live site this goes straight to your phone.)" : ""), "lead");
     try { card.scrollIntoView(); } catch (e) { /* not supported everywhere */ }
     emailLead(lead);
