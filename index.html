@@ -272,7 +272,7 @@
       outline-offset: 2px;
     }
 
-    /* RECEPTIONIST DEMO SECTION (v4.4: below the Services section.
+    /* RECEPTIONIST DEMO SECTION (v4.6: inside the Services flow, first block under the Services heading.
        v4.2: full-width band; the card is a fluid container —
        min(94vw, 1760px) — centered in the band with a centered
        composition, scaling with the viewport instead of sitting in a
@@ -897,13 +897,40 @@
     </div>
   </main>
 
-  <!-- SERVICES & PRICING (v4.4: moved to directly under the hero — CEO ruling: services must not sink below the receptionist demo) -->
-  <section id="services" class="section">
+  <!-- SERVICES & PRICING (v4.6: the Try demo sits INSIDE this flow as the first block under the heading; section split into two wrappers) -->
+  <section id="services" class="section" style="padding-bottom: 0;">
     <h2>Services</h2>
     <p class="section-intro">
       Websites and an after-hours receptionist for local businesses, plus
       video production for businesses and creators.
     </p>
+
+  </section>
+
+  <!-- RECEPTIONIST DEMO (v4.6: INSIDE the Services flow — first block under the Services heading; See-website-examples link stays with the card) -->
+  <section class="demo-section" id="receptionist">
+    <div class="demo-card" id="receptionist-demo">
+      <h2>Try our AI receptionist</h2>
+      <p class="demo-sub">Answers common questions after hours and collects a callback number.</p>
+      <div class="demo-actions">
+        <button type="button" class="btn-accent" id="demo-talk-btn">🎤 Talk to the receptionist</button>
+        <button type="button" class="btn-outline-accent" id="demo-type-btn">Type a question</button>
+      </div>
+      <div class="demo-try">
+        <span class="try-label">Try asking</span>
+        <button type="button" class="chip" id="demo-chip">“Can I get an estimate after hours?”</button>
+      </div>
+      <p class="demo-note">
+        This is the receptionist from our <a href="#services">Growth plan</a> — it answers in English, Spanish, or Chinese, by voice or by typing.
+      </p>
+    </div>
+    <p class="demo-examples-link">
+      <a href="#examples" class="btn-outline-accent">See website examples</a>
+    </p>
+  </section>
+
+  <!-- SERVICES & PRICING (continued: lead cards, pricing, extra services) -->
+  <section class="section" style="padding-top: 0;">
 
     <div class="lead-grid">
 
@@ -924,7 +951,7 @@
           An AI receptionist for your website and phone line. It answers
           common questions after hours — nights and weekends — and collects
           the customer's name and phone number so you can call back. It is
-          the same receptionist you can try at the top of this page.
+          the same receptionist you can try right above.
         </p>
         <p class="cta"><a href="#receptionist">Try the live demo ↑</a></p>
       </div>
@@ -991,28 +1018,6 @@
       </div>
 
     </div>
-  </section>
-
-  <!-- RECEPTIONIST DEMO (v4.4: sits below Services & pricing; See-website-examples link stays with the card) -->
-  <section class="demo-section" id="receptionist">
-    <div class="demo-card" id="receptionist-demo">
-      <h2>Try our AI receptionist</h2>
-      <p class="demo-sub">Answers common questions after hours and collects a callback number.</p>
-      <div class="demo-actions">
-        <button type="button" class="btn-accent" id="demo-talk-btn">🎤 Talk to the receptionist</button>
-        <button type="button" class="btn-outline-accent" id="demo-type-btn">Type a question</button>
-      </div>
-      <div class="demo-try">
-        <span class="try-label">Try asking</span>
-        <button type="button" class="chip" id="demo-chip">“Can I get an estimate after hours?”</button>
-      </div>
-      <p class="demo-note">
-        This is the receptionist from our <a href="#services">Growth plan</a> — it answers in English, Spanish, or Chinese, by voice or by typing.
-      </p>
-    </div>
-    <p class="demo-examples-link">
-      <a href="#examples" class="btn-outline-accent">See website examples</a>
-    </p>
   </section>
 
   <!-- WEBSITE EXAMPLES (v4: replaces "Recent Local Launches"; v4.4: below the receptionist demo, cards use new designed graphics) -->
