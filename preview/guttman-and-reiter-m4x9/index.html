@@ -168,7 +168,7 @@
 </style>
 </head>
 <body>
-<div style="background:#0B1B33;color:#fff;font:600 13px/1.4 Inter,Arial,sans-serif;text-align:center;padding:8px 12px">Design preview prepared for Guttman &amp; Reiter by AIBC · not live, not affiliated</div>
+<div style="background:#0B1B33;color:#fff;font:600 13px/1.4 Inter,Arial,sans-serif;text-align:center;padding:8px 12px">Design preview prepared for Guttman &amp; Reiter by <a href="https://aibcusa.com/#contact" style="color:#FFB48E">AIBC</a> · not live yet · Like it? <a href="https://aibcusa.com/#contact" style="color:#FFB48E">Reply or call (607) 216-8520</a> · try the 💬 receptionist below</div>
 
 
 <header class="site">
@@ -364,7 +364,7 @@
           </table>
         </div>
       </div>
-      <form class="demo-form" onsubmit="return false">
+      <form class="demo-form">
         <label for="g-name">Your Name</label>
         <input id="g-name" type="text" placeholder="Full name">
         <label for="g-phone">Phone</label>
@@ -399,5 +399,39 @@
   <a class="consult" href="#contact">Consultation</a>
 </div>
 
+
+<!-- AIBC demo: AI receptionist for this business (answers from the FAQ below in the browser) -->
+<style>@media(max-width:820px){#aibc-agent-btn{bottom:92px!important}#aibc-agent-panel{bottom:150px!important}}#aibc-agent-btn{background:#F26A2E!important}</style>
+<script>
+window.AIBC_BUSINESS = {
+  name: "Guttman & Reiter",
+  button: "💬 Questions? We answer 24/7",
+  greeting: "Hello, and thank you for contacting Guttman & Reiter. I can answer general questions about our practice areas and office hours, or take your details so the office can call you back. How can I help? (I can't give legal advice.)",
+  fallback: "Thank you \u2014 the best next step is to have the office call you. What's your name and the best number to reach you?",
+  faq: [
+    {k:/(hour|open|close|weekend|sunday|saturday|horario|abierto)/i, en:"Our office is open Monday to Friday, 9:00 AM to 5:00 PM. I can take your details now and an attorney's office will call you back on the next business day.", es:"La oficina abre de lunes a viernes, 9:00 AM to 5:00 PM. ¿Me deja su nombre y número para que le llamen?"},
+    {k:/(divorce|custody|child support|family|divorcio|custodia)/i, en:"Yes, family law is one of our main practice areas — divorce, custody and support. Every situation is different, so the best next step is a confidential consultation. What's your name and the best number to reach you?", es:"Sí, llevamos casos de familia: divorcio, custodia y manutención. ¿Me deja su nombre y número para una consulta confidencial?"},
+    {k:/(will|trust|estate|probate|testamento|herencia)/i, en:"We prepare wills, trusts and powers of attorney, and handle estate administration. Can I take your name and number so the office can schedule a consultation?", es:"Preparamos testamentos y fideicomisos. ¿Me deja su nombre y número para una consulta?"},
+    {k:/(closing|real estate|house|property|buy|sell|landlord|tenant|casa|propiedad)/i, en:"Yes — we handle real estate closings, purchases, sales and disputes. What's your name and number? The office will follow up.", es:"Sí, manejamos compraventa de propiedades y cierres. ¿Me deja su nombre y número?"},
+    {k:/(dwi|dui|arrest|criminal|ticket|court|charged|arresto|corte)/i, en:"I'm sorry you're dealing with that. We handle criminal defense and DWI matters. Time can matter — please leave your name and number and an attorney's office will call you back as soon as possible.", es:"Lo sentimos. Llevamos casos penales y DWI. ¿Me deja su nombre y número para que le llamen lo antes posible?"},
+    {k:/(price|cost|fee|how much|consult|precio|cu[aá]nto)/i, en:"Fees depend on the matter, and they're explained clearly at your first consultation. Can I take your name and number to set that up?", es:"Los honorarios dependen del caso y se explican en la primera consulta. ¿Me deja su nombre y número?"},
+    {k:/(where|address|location|office|direcci|d[oó]nde)/i, en:"The office is at 411 North Tioga Street, Ithaca, NY.", es:"La oficina está en 411 North Tioga Street, Ithaca, NY."},
+    {k:/(español|espanol|spanish|hablan)/i, en:"¡Sí! Puedo atenderle en español. ¿En qué le puedo ayudar?", es:"¡Sí! Para una consulta, déjeme su nombre y número y la oficina le llamará."}
+  ]
+};
+document.querySelectorAll("form.demo-form").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = f.querySelector("button[type=submit]");
+    if (b) { b.textContent = "✓ Received — this is a preview"; b.disabled = true; }
+    var n = document.createElement("div");
+    n.className = "form-note";
+    n.style.cssText = "margin-top:12px;color:#1F8A5B;font-weight:600";
+    n.textContent = "In the live site, this request goes straight to your email and phone.";
+    f.appendChild(n);
+  });
+});
+</script>
+<script src="../../assets/widget.js"></script>
 </body>
 </html>
