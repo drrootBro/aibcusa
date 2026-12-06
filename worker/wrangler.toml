@@ -1,0 +1,21 @@
+name = "aibc-receptionist"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Daily counters + saved leads. Create once with:
+#   npx wrangler kv namespace create AIBC_KV
+# then paste the printed id below.
+[[kv_namespaces]]
+binding = "AIBC_KV"
+id = "PASTE_KV_ID_HERE"
+
+[vars]
+MODEL = "gemini-3.5-flash-lite"
+DAILY_LIMIT = "150"        # AI replies per day, whole site. Over it -> free FAQ mode.
+PER_VISITOR_LIMIT = "20"   # AI replies per visitor (IP) per day.
+MAX_OUTPUT_TOKENS = "300"
+ALLOWED_ORIGINS = "https://aibcusa.com,https://www.aibcusa.com"
+
+# Secrets (never in this file):
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put ADMIN_KEY      (any long random string; lets mark read /usage and /leads)
