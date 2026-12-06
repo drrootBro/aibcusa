@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diane's Downtown Automotive — Auto Repair in Downtown Ithaca, NY | (607) 272-2886</title>
 <meta name="description" content="Diane's Downtown Automotive is a woman-owned, BBB A+ accredited auto repair shop in downtown Ithaca, NY. Oil changes, brakes, tires, NYS inspections & full auto repair. Call (607) 272-2886.">
@@ -155,6 +156,8 @@
 </style>
 </head>
 <body>
+<div style="background:#0B1B33;color:#fff;font:600 13px/1.4 Inter,Arial,sans-serif;text-align:center;padding:8px 12px">Design preview prepared for Diane's Downtown Automotive by <a href="https://aibcusa.com/#contact" style="color:#FFB48E">AIBC</a> · not live yet · Like it? <a href="https://aibcusa.com/#contact" style="color:#FFB48E">Reply or call (607) 216-8520</a> · try the 💬 receptionist below</div>
+
 
 <header class="site">
   <div class="wrap">
@@ -338,7 +341,7 @@
           <p style="font-size:15.5px;color:var(--muted)">The shop is often fully booked — please call ahead to schedule. Rental cars available on site through National Car Rental.</p>
         </div>
       </div>
-      <form class="demo-form" id="book" onsubmit="return false">
+      <form class="demo-form" id="book">
         <label for="d-name">Your Name</label>
         <input id="d-name" type="text" placeholder="Full name">
         <label for="d-phone">Phone</label>
@@ -382,5 +385,39 @@
   <a class="book" href="#book">Book Appointment</a>
 </div>
 
+
+<!-- AIBC demo: AI receptionist for this business (answers from the FAQ below in the browser) -->
+<style>@media(max-width:820px){#aibc-agent-btn{bottom:92px!important}#aibc-agent-panel{bottom:150px!important}}#aibc-agent-btn{background:#F26A2E!important}</style>
+<script>
+window.AIBC_BUSINESS = {
+  name: "Diane's Downtown Automotive",
+  button: "💬 Questions? We answer 24/7",
+  greeting: "Hi! Thanks for contacting Diane's Downtown Automotive. I can answer questions about hours and services, or take your number so the shop can call you back \u2014 any time, day or night. How can I help?",
+  fallback: "Good question \u2014 let me have the shop get back to you. What's your name and the best number to reach you?",
+  faq: [
+    {k:/(hour|open|close|sunday|saturday|weekend|today|tomorrow|horario|abierto)/i, en:"Diane's Downtown Automotive is open Monday to Friday, 8:00 AM to 5:30 PM, closed weekends. Want me to have someone call you to book a time?", es:"Diane's Downtown Automotive abre de lunes a viernes, 8:00 AM to 5:30 PM; sábado y domingo cerrado. ¿Le llamamos para hacer una cita?"},
+    {k:/(brake|grind|squeak|frenos?)/i, en:"We inspect brakes and explain exactly what is needed — and what it costs — before any work. Can I get your name and number so we can book you in?", es:"Revisamos los frenos y le explicamos el costo antes de hacer cualquier trabajo. ¿Me deja su nombre y número para hacer una cita?"},
+    {k:/(inspection|inspect|nys|sticker|inspecci)/i, en:"Yes — we're an official NYS inspection station. Call ahead and we'll fit you in. Want a callback to book?", es:"Sí, somos estación oficial de inspección del estado de Nueva York. ¿Le llamamos para hacer una cita?"},
+    {k:/(oil|tire|tyre|tune|engine|check.?engine|warning light|diesel|repair|fix|aceite|llantas|reparar)/i, en:"We handle that — full service and repair for foreign and domestic vehicles, with everything explained before we start. What's your name and best number? We'll call to set up a time.", es:"Sí, hacemos ese servicio para autos nacionales e importados. ¿Me deja su nombre y número para llamarle?"},
+    {k:/(price|cost|how much|quote|estimate|precio|cu[aá]nto|cuesta)/i, en:"Every job is quoted up front, in plain English, before any work begins. Leave your number and we'll call with an exact quote.", es:"Le damos el precio exacto antes de empezar. ¿Me deja su número para llamarle con una cotización?"},
+    {k:/(where|address|location|park|direcci|d[oó]nde)/i, en:"We're at 435 W State St, Ithaca. Easy to drop your car and walk downtown.", es:"Estamos en 435 W State St, Ithaca."},
+    {k:/(phone|call|number|tel[eé]fono|llamar)/i, en:"You can call us at (607) 272-2886 during business hours — or leave your number here and we'll call you back.", es:"Puede llamarnos al (607) 272-2886, o déjeme su número y le llamamos."},
+    {k:/(español|espanol|spanish|hablan)/i, en:"¡Sí! Puedo atenderle en español. ¿En qué le puedo ayudar?", es:"¡Sí, hablamos español! Para una cita o una cotización, déjeme su nombre y número y le llamamos."}
+  ]
+};
+document.querySelectorAll("form.demo-form").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = f.querySelector("button[type=submit]");
+    if (b) { b.textContent = "✓ Received — this is a preview"; b.disabled = true; }
+    var n = document.createElement("div");
+    n.className = "form-note";
+    n.style.cssText = "margin-top:12px;color:#1F8A5B;font-weight:600";
+    n.textContent = "In the live site, this request goes straight to your email and phone.";
+    f.appendChild(n);
+  });
+});
+</script>
+<script src="../../assets/widget.js"></script>
 </body>
 </html>

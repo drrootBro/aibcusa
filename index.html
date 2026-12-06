@@ -8,20 +8,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,560;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #1a2b4c;
       --ink-deep: #101f38;
       --accent: #2459ff;
       --accent-dark: #1a41bd;
-      --paper: #fdfcf8;
-      --bg-soft: #f6f3ea;
-      --border: #e4ddcb;
-      --border-strong: #cfc7ae;
+      --paper: #f2f5fa;
+      --bg-soft: #e8edf6;
+      --border: #dde4ef;
+      --border-strong: #c2cedf;
       --text-body: #3d4c64;
       --text-muted: #5d6c85;
-      --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+      --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
         Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
     }
@@ -62,7 +62,9 @@
       scroll-margin-top: 84px;
     }
 
-    /* NAVIGATION (v4.1: reverted to the live style) */
+    /* NAVIGATION (v5: transparent over the hero — white brand/links;
+       a scroll listener adds .scrolled past the hero, which restores
+       the white bar from the live style) */
     .nav {
       width: 100%;
       position: fixed;
@@ -72,10 +74,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-strong);
+      background: transparent;
+      border-bottom: 1px solid transparent;
       z-index: 10;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .brand {
@@ -83,15 +85,17 @@
       font-size: 1.32rem;
       font-weight: 700;
       letter-spacing: -0.01em;
-      color: var(--primary);
+      color: #ffffff;
       white-space: nowrap;
+      transition: color 0.25s ease;
     }
 
     .brand span {
       font-family: var(--font-body);
       font-size: 0.82em;
-      color: var(--text-muted);
+      color: rgba(205, 216, 238, 0.78);
       font-weight: 500;
+      transition: color 0.25s ease;
     }
 
     .nav-links {
@@ -105,14 +109,37 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.92rem;
-      color: var(--primary);
+      color: #ffffff;
+      transition: color 0.25s ease;
     }
 
     .nav a:hover {
-      color: var(--accent);
+      color: #ffffff;
       text-decoration: underline;
       text-underline-offset: 5px;
       text-decoration-thickness: 2px;
+    }
+
+    .nav.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom-color: var(--border-strong);
+    }
+
+    .nav.scrolled .brand {
+      color: var(--primary);
+    }
+
+    .nav.scrolled .brand span {
+      color: var(--text-muted);
+    }
+
+    .nav.scrolled a {
+      color: var(--primary);
+    }
+
+    .nav.scrolled a:hover {
+      color: var(--accent);
     }
 
     /* BUTTONS — one accent color everywhere */
@@ -155,15 +182,14 @@
       transform: translateY(-1px);
     }
 
-    /* HERO (v4.1: live facade restored — dark network artwork, Inter
-       headline, Services/Products pill. v4.2: truly fluid sizing — the
-       headline and body copy are vw-driven with caps only at the extremes,
-       and the text column is a proportional share of the viewport, so the
-       copy keeps re-flowing as the window widens instead of freezing.) */
+    /* HERO (v5: CEO mockup language — new light-stream artwork, LEFT-aligned
+       asymmetric composition, giant Inter 800 headline that wraps to two
+       lines at desktop widths, Services/Products as text tabs.
+       Fluid vw sizing from v4.2 is preserved.) */
     .hero {
       position: relative;
       background: var(--ink-deep);
-      padding: 128px 0 72px;
+      padding: 150px 0 84px;
       border-bottom: 1px solid var(--border);
       color: #ffffff;
       overflow: hidden;
@@ -174,7 +200,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: url("assets/hero-network.webp") center / cover no-repeat;
+      background: url("assets/hero-stream.webp") center / cover no-repeat;
       z-index: -2;
     }
 
@@ -183,12 +209,10 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        100deg,
-        rgba(13, 24, 44, 0.88) 0%,
-        rgba(13, 24, 44, 0.95) 26%,
-        rgba(13, 24, 44, 0.95) 58%,
-        rgba(13, 24, 44, 0.74) 82%,
-        rgba(13, 24, 44, 0.36) 100%
+        90deg,
+        rgba(10, 20, 40, 0.60) 0%,
+        rgba(10, 20, 40, 0.34) 44%,
+        rgba(10, 20, 40, 0) 70%
       );
       z-index: -1;
     }
@@ -199,23 +223,22 @@
     }
 
     .hero-content {
-      max-width: 55vw;
-      margin-inline: auto;
-      text-align: center;
+      max-width: clamp(560px, 52vw, 1150px);
+      text-align: left;
     }
 
     .hero h1 {
       font-family: var(--font-body);
-      font-size: clamp(2.9rem, 4.2vw, 8rem);
-      line-height: 1.05;
+      font-size: clamp(3rem, 6.9vw, 11rem);
+      line-height: 0.98;
       font-weight: 800;
-      margin: 0 0 1.4rem;
-      letter-spacing: -0.02em;
+      margin: 0 0 1.6rem;
+      letter-spacing: -0.03em;
     }
 
     .hero .hero-lead {
-      font-size: clamp(1.25rem, calc(0.95rem + 0.5vw), 2.1rem);
-      line-height: 1.55;
+      font-size: clamp(1.3rem, calc(1rem + 0.55vw), 2.3rem);
+      line-height: 1.5;
       font-weight: 500;
       color: #ffffff;
       margin: 0 0 20px;
@@ -225,160 +248,178 @@
       font-size: clamp(1.05rem, calc(0.72rem + 0.62vw), 2.2rem);
       line-height: 1.55;
       margin: 0;
-      color: rgba(219, 228, 246, 0.88);
+      color: rgba(205, 216, 238, 0.85);
     }
 
-    /* SECTION SWITCH (live pill; the buttons are scroll anchors) */
+    /* SECTION SWITCH (v5: text tabs per the mockup — active tab is bold
+       white with a blue underline bar; the buttons still only scroll and
+       mark the active side via aria-pressed) */
     .toggle-wrap {
-      margin: clamp(32px, 5vh, 48px) auto 0;
-      text-align: center;
+      margin-top: clamp(38px, 6vh, 58px);
+      text-align: left;
     }
 
     .toggle {
       display: inline-flex;
-      gap: 4px;
-      padding: 5px;
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.5);
+      gap: clamp(30px, 3vw, 52px);
     }
 
     .toggle button {
       appearance: none;
       border: 0;
+      border-bottom: 3px solid transparent;
       background: transparent;
       font-family: var(--font-body);
       font-weight: 600;
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      padding: 10px 32px;
-      border-radius: 999px;
+      font-size: clamp(1.05rem, calc(0.9rem + 0.35vw), 1.5rem);
+      color: rgba(205, 216, 238, 0.72);
+      padding: 0 2px 10px;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
     .toggle button:hover {
-      color: var(--primary);
+      color: #ffffff;
     }
 
     .toggle button[aria-pressed="true"] {
-      background: var(--primary);
       color: #ffffff;
+      font-weight: 700;
+      border-bottom-color: var(--accent);
     }
 
     .toggle button:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline-offset: 4px;
     }
 
-    /* RECEPTIONIST DEMO SECTION (v4.6: inside the Services flow, first block under the Services heading.
-       v4.2: full-width band; the card is a fluid container —
-       min(94vw, 1760px) — centered in the band with a centered
-       composition, scaling with the viewport instead of sitting in a
-       fixed narrow column.) */
+    /* RECEPTIONIST DEMO (v5: two-column composition per the mockup, still
+       INSIDE the Services flow as the first block under the heading.
+       Left: giant Inter 800 title + examples link. Right: ONE single-layer
+       pale panel holding the question bubble and the two buttons.) */
     .demo-section {
       width: 100%;
-      padding: 40px 0 4px;
+      padding: 36px 0 8px;
     }
 
-    .demo-section .demo-card {
+    .demo-wrap {
       width: min(94vw, 1760px);
       margin-inline: auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(36px, 4vw, 76px);
+      align-items: start;
     }
 
-    @media (min-width: 721px) {
-      .demo-section .demo-card {
-        text-align: center;
-      }
+    .demo-left {
+      padding-top: clamp(6px, 1.2vw, 22px);
+    }
 
-      .demo-section .demo-actions {
-        justify-content: center;
-      }
+    .demo-left h2 {
+      font-family: var(--font-body);
+      font-size: clamp(2.5rem, 4.4vw, 6rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin: 0 0 18px;
+    }
+
+    .demo-left .demo-sub {
+      margin: 0 0 26px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-body);
+      max-width: 34ch;
     }
 
     .demo-examples-link {
-      text-align: center;
-      margin: 24px 0 0;
-    }
-
-    /* RECEPTIONIST DEMO CARD */
-    .demo-card {
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      padding: 28px 28px 26px;
-      box-shadow: 0 18px 36px -24px rgba(26, 43, 76, 0.35);
-    }
-
-    .demo-card h2 {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
+      display: inline-block;
+      font-size: 1.05rem;
       font-weight: 600;
-      line-height: 1.2;
-      margin: 0 0 10px;
-      letter-spacing: -0.01em;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
     }
 
-    .demo-card .demo-sub {
-      margin: 0 0 22px;
-      font-size: 1.02rem;
-      line-height: 1.65;
-      color: var(--text-body);
+    .demo-examples-link:hover {
+      color: var(--accent-dark);
+    }
+
+    .demo-panel {
+      background: #e9effc;
+      border-radius: 20px;
+      padding: clamp(24px, 2.4vw, 40px);
+    }
+
+    /* the question, as a white chat bubble (this is the existing chip —
+       same id, same ask() behavior) */
+    .chip {
+      position: relative;
+      display: inline-block;
+      appearance: none;
+      background: #ffffff;
+      border: 0;
+      border-radius: 18px;
+      padding: 16px 22px;
+      font-family: var(--font-body);
+      font-size: clamp(1rem, calc(0.9rem + 0.3vw), 1.3rem);
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 10px 24px -14px rgba(26, 43, 76, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .chip::before {
+      content: "";
+      position: absolute;
+      left: 26px;
+      bottom: -7px;
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      transform: rotate(45deg);
+      border-radius: 3px;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -14px rgba(26, 43, 76, 0.4);
     }
 
     .demo-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 14px;
+      margin-top: 26px;
     }
 
     .demo-actions .btn-accent,
     .demo-actions .btn-outline-accent {
-      padding: 12px 22px;
-      font-size: 0.95rem;
+      flex: 1 1 220px;
+      text-align: center;
+      padding: 16px 22px;
+      font-size: 1.02rem;
+      border-radius: 10px;
     }
 
-    .demo-try {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .demo-try .try-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .chip {
-      display: inline-block;
-      appearance: none;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--primary);
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-      text-align: left;
-    }
-
-    .chip:hover {
-      border-color: var(--accent);
+    .demo-actions .btn-outline-accent {
       background: #ffffff;
-      color: var(--accent);
+      border-color: #c9d4e6;
+      color: var(--primary) !important;
+    }
+
+    .demo-actions .btn-outline-accent:hover {
+      background: #ffffff;
+      border-color: var(--accent);
+      color: var(--accent) !important;
     }
 
     .demo-note {
-      margin: 18px 0 0;
+      margin: 16px 6px 0;
       font-size: 0.92rem;
       line-height: 1.6;
       color: var(--text-muted);
@@ -409,19 +450,10 @@
     .section h2 {
       font-family: var(--font-display);
       font-size: clamp(2rem, calc(0.8rem + 2.2vw), 5rem);
-      font-weight: 560;
-      line-height: 1.12;
+      font-weight: 800;
+      line-height: 1.08;
       margin: 0 0 16px;
-      letter-spacing: -0.01em;
-    }
-
-    .section h2::before {
-      content: "";
-      display: block;
-      width: 44px;
-      height: 3px;
-      background: var(--primary);
-      margin-bottom: 20px;
+      letter-spacing: -0.025em;
     }
 
     .section-intro {
@@ -442,7 +474,7 @@
 
     .example-card {
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 16px;
       overflow: hidden;
       background: #ffffff;
       box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
@@ -526,7 +558,7 @@
     .card {
       padding: 30px 28px 32px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 10px;
       background: #ffffff;
       box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
       display: flex;
@@ -566,7 +598,7 @@
     .pricing-block {
       background: var(--bg-soft);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 10px;
       padding: 30px 32px 32px;
       margin-bottom: 38px;
     }
@@ -613,7 +645,7 @@
       margin: 0;
       font-family: var(--font-display);
       font-size: 1.3rem;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       color: var(--primary);
     }
@@ -747,6 +779,10 @@
       .lead-grid {
         grid-template-columns: 1fr;
       }
+
+      .demo-wrap {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 720px) {
@@ -754,6 +790,10 @@
         align-items: flex-start;
         gap: 10px;
         flex-direction: column;
+      }
+
+      .brand {
+        font-size: 1.02rem;
       }
 
       .nav-links {
@@ -767,14 +807,14 @@
       }
 
       .hero {
-        padding: 128px 0 64px;
+        padding: 132px 0 60px;
       }
 
       .hero::after {
         background: linear-gradient(
           180deg,
-          rgba(13, 24, 44, 0.96),
-          rgba(13, 24, 44, 0.88)
+          rgba(10, 20, 40, 0.62),
+          rgba(10, 20, 40, 0.42)
         );
       }
 
@@ -783,7 +823,7 @@
       }
 
       .hero h1 {
-        font-size: clamp(2.3rem, 11vw, 3.2rem);
+        font-size: clamp(2.6rem, 12.5vw, 3.4rem);
       }
 
       .hero .hero-lead {
@@ -796,13 +836,12 @@
       }
 
       .toggle {
-        display: flex;
-        width: 100%;
+        display: inline-flex;
+        gap: 30px;
       }
 
       .toggle button {
-        flex: 1 1 0;
-        padding: 10px 12px;
+        padding: 0 2px 8px;
       }
 
       .section {
@@ -821,10 +860,20 @@
       .demo-section {
         width: 92vw;
         margin-inline: auto;
-        padding-top: 32px;
+        padding-top: 30px;
       }
 
-      .demo-section .demo-card {
+      .demo-wrap {
+        width: 100%;
+      }
+
+      .demo-actions {
+        flex-direction: column;
+      }
+
+      .demo-actions .btn-accent,
+      .demo-actions .btn-outline-accent {
+        flex: 1 1 auto;
         width: 100%;
       }
 
@@ -834,10 +883,6 @@
 
       .card-wide {
         grid-column: span 1;
-      }
-
-      .demo-card {
-        padding: 24px 22px 22px;
       }
 
       .price-row dd {
@@ -907,26 +952,29 @@
 
   </section>
 
-  <!-- RECEPTIONIST DEMO (v4.6: INSIDE the Services flow — first block under the Services heading; See-website-examples link stays with the card) -->
+  <!-- RECEPTIONIST DEMO (v5: two-column composition — giant title left,
+       single pale panel right; still INSIDE the Services flow, first block
+       under the Services heading) -->
   <section class="demo-section" id="receptionist">
-    <div class="demo-card" id="receptionist-demo">
-      <h2>Try our AI receptionist</h2>
-      <p class="demo-sub">Answers common questions after hours and collects a callback number.</p>
-      <div class="demo-actions">
-        <button type="button" class="btn-accent" id="demo-talk-btn">🎤 Talk to the receptionist</button>
-        <button type="button" class="btn-outline-accent" id="demo-type-btn">Type a question</button>
+    <div class="demo-wrap" id="receptionist-demo">
+      <div class="demo-left">
+        <h2>Try our AI receptionist</h2>
+        <p class="demo-sub">Answers common questions after hours and collects a callback number.</p>
+        <a class="demo-examples-link" href="#examples">See website examples <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="demo-try">
-        <span class="try-label">Try asking</span>
-        <button type="button" class="chip" id="demo-chip">“Can I get an estimate after hours?”</button>
+      <div class="demo-right">
+        <div class="demo-panel">
+          <button type="button" class="chip" id="demo-chip">“Can I get an estimate after hours?”</button>
+          <div class="demo-actions">
+            <button type="button" class="btn-accent" id="demo-talk-btn">🎤 Talk to the receptionist</button>
+            <button type="button" class="btn-outline-accent" id="demo-type-btn">Type a question</button>
+          </div>
+        </div>
+        <p class="demo-note">
+          This is the receptionist from our <a href="#services">Growth plan</a> — it answers in English, Spanish, or Chinese, by voice or by typing.
+        </p>
       </div>
-      <p class="demo-note">
-        This is the receptionist from our <a href="#services">Growth plan</a> — it answers in English, Spanish, or Chinese, by voice or by typing.
-      </p>
     </div>
-    <p class="demo-examples-link">
-      <a href="#examples" class="btn-outline-accent">See website examples</a>
-    </p>
   </section>
 
   <!-- SERVICES & PRICING (continued: lead cards, pricing, extra services) -->
@@ -1024,38 +1072,39 @@
   <section id="examples" class="section">
     <h2>Website Examples</h2>
     <p class="section-intro">
-      Sample websites built for local businesses in the Ithaca area. Open one
-      and try it on your phone — that is how your customers will see it.
+      Sample websites for the kinds of local businesses we serve (the businesses
+      shown are fictional). Open one on your phone and ask its 💬 AI receptionist
+      a question — that is how your customers will see it.
     </p>
 
     <div class="examples-grid">
 
       <div class="example-card">
-        <img src="assets/showcase-auto-designed.png" alt="Diane's Downtown Automotive sample website — desktop home page">
+        <img src="assets/showcase-auto-sample-v5.webp" alt="Lakeview Auto Care sample website (fictional auto repair shop) — desktop and mobile home pages">
         <div class="example-body">
-          <h3>Diane's Downtown Automotive</h3>
+          <h3>Lakeview Auto Care</h3>
           <p>
-            Mobile-first site for a downtown Ithaca auto repair shop — services,
-            hours, and click-to-call in the first screen a phone search sees.
+            Sample site for an auto repair shop — services, hours, and click-to-call
+            in the first screen, plus its own 24/7 AI receptionist.
           </p>
           <div class="example-foot">
             <span class="site-tag">Demo site</span>
-            <a class="btn-accent" href="demos/dianes-downtown-automotive/">Open demo site</a>
+            <a class="btn-accent" href="demos/lakeview-auto-care/">Open demo site</a>
           </div>
         </div>
       </div>
 
       <div class="example-card">
-        <img src="assets/showcase-law-designed.png" alt="Guttman &amp; Reiter law firm sample website — desktop home page">
+        <img src="assets/showcase-law-sample-v5.webp" alt="Bellwood &amp; Crane sample website (fictional law firm) — desktop and mobile home pages">
         <div class="example-body">
-          <h3>Guttman &amp; Reiter</h3>
+          <h3>Bellwood &amp; Crane</h3>
           <p>
-            Site for an Ithaca law firm — practice areas and attorney profiles
-            up front, with click-to-call on every page.
+            Sample site for a law firm — practice areas and attorneys up front,
+            click-to-call on every page, plus its own 24/7 AI receptionist.
           </p>
           <div class="example-foot">
             <span class="site-tag">Demo site</span>
-            <a class="btn-accent" href="demos/guttman-and-reiter/">Open demo site</a>
+            <a class="btn-accent" href="demos/bellwood-crane-law/">Open demo site</a>
           </div>
         </div>
       </div>
@@ -1219,6 +1268,18 @@
 
   <!-- SECTION SCROLL (pill): Services and Products both live on this page,
        always visible; the Hero pill only scrolls and marks the active side. -->
+  <script>
+    (function () {
+      // v5: the nav is transparent over the hero; past the hero it
+      // becomes the white bar.
+      var nav = document.querySelector(".nav");
+      function onScroll() {
+        nav.classList.toggle("scrolled", window.scrollY > 40);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
   <script>
     (function () {
       var btnServices = document.getElementById("btn-services");

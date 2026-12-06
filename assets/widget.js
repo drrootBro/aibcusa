@@ -40,6 +40,9 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     s = String(s || "");
     var cjk = (s.match(/[\u4e00-\u9fff]/g) || []).length;
     if (!cjk) {
+      // Spanish first: its accents (é, í, ó, á, ú) also match the
+      // Vietnamese class below, which made Spanish visitors read as "vi".
+      if (/[¿¡ñ]/i.test(s) || /\b(hola|cu[aá]nto|precio|horario|abierto|español|espanol|necesito|quiero|puede[ns]?|gracias|taller|cita|llamar|n[uú]mero)\b/i.test(s)) return "es";
       if (/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i.test(s)) return "vi";
       return "en";
     }
@@ -198,6 +201,11 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
       // already excluded inside isTransferRequest.)
       return transferAskLine(lang, AIBC_AGENT_CONFIG.humanName) + " [[TRANSFER]]";
     }
+    if (lang === "es" && !lead.contact) {
+      if (/(precio|cu[aá]nto|cuesta|costo)/i.test(userText))
+        return "¡Claro! Un sitio web nuevo cuesta $299 (pago único). El hosting es $29 al mes, y el plan Growth con recepcionista 24/7 es $79 al mes. ¿Me deja su nombre y número para que el equipo le llame?";
+      return "¡Sí, hablamos español! Hacemos sitios web modernos para negocios locales desde $299, y una recepcionista con IA que atiende a sus clientes 24/7. ¿Me deja su nombre y número para que el equipo le llame?";
+    }
     if (lang === "zh" && /(真人|机器人|人工智能|是\s?ai(?![a-z])|你是\s?ai|您是\s?ai)/i.test(userText)) {
       return "问得好——我是 AIBC 的 AI 接待员，这是一个现场演示。这位接待员同样可以 24/7 接听您公司的电话和网站访客。要不要看看它怎么为您的生意工作？";
     }
@@ -252,6 +260,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
       if (lang === "zh") {
         return "好的，谢谢您！我已经记下您的信息，团队会尽快联系您。 [[LEAD " + JSON.stringify(lead) + "]]";
       }
+      if (lang === "es") return "¡Perfecto, gracias! I've got your details — el equipo le llamará pronto. [[LEAD " + JSON.stringify(lead) + "]]";
       return "Perfect — thank you! I've got your details and the team will reach out shortly. [[LEAD " + JSON.stringify(lead) + "]]";
     }
     // --- Pending-offer follow-up: a bare yes/no answers the question the
@@ -511,6 +520,38 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
   var API = (window.AIBC_AGENT_API || (script && script.getAttribute("data-api")) || "").replace(/\/$/, "");
   var MOCK = /[?&]mock=1/.test(location.search) || (script && script.getAttribute("data-mock") === "1") || !API;
 
+  /* Business mode (client demo sites): set window.AIBC_BUSINESS before the
+   * widget loads and the receptionist speaks for THAT business, answering
+   * from its own FAQ list in the browser (no Worker needed for a demo).
+   *   { name, greeting, greeting_es, button, fallback, fallback_es,
+   *     faq: [{ k: /regex/i, en: "...", es: "..." }] }                     */
+  var BIZ = window.AIBC_BUSINESS || null;
+  if (BIZ) MOCK = true;
+  function bizReply(history, userText) {
+    var lang = detectLang(userText);
+    var es = lang === "es";
+    var all = history.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; }).join("\n") + "\n" + userText;
+    var phone = all.match(/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
+    var email = all.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+    var done = history.some(function (m) { return m.role === "assistant" && /\[ok\]|I've noted your number|anotado su número/.test(m.content); });
+    if ((phone || email) && !done) {
+      var nm = all.match(/\b(?:my name is|i'm|i am|this is|me llamo|soy)\s+([A-Z][a-z]+)/i);
+      var lead = { name: nm ? nm[1] : "", contact: (email ? email[0] : phone[0]).trim(), need: userText.slice(0, 140), business: BIZ.name };
+      return (es ? "¡Gracias! He anotado su número. " + BIZ.name + " le llamará pronto."
+                 : "Thank you! I've noted your number — someone from " + BIZ.name + " will call you back shortly.") + " [[LEAD " + JSON.stringify(lead) + "]]";
+    }
+    if (/^\s*(thanks?|thank you|ok(ay)?|great|gracias|perfecto)[\s!.]*$/i.test(userText))
+      return es ? "¡De nada! Que tenga un buen día." : "You're welcome! Have a great day.";
+    var faq = BIZ.faq || [];
+    for (var i = 0; i < faq.length; i++) {
+      if (faq[i].k.test(userText)) return (es && faq[i].es) ? faq[i].es : faq[i].en;
+    }
+    if (/\b(real|human|person|robot|ai|bot)\b/i.test(userText) && /\b(are you|you a|is this)\b/i.test(userText))
+      return "I'm " + BIZ.name + "'s AI receptionist — I answer questions 24/7 and take messages so nobody misses your call.";
+    return es ? (BIZ.fallback_es || "Con gusto le ayudo. ¿Me deja su nombre y número para que le llamemos?")
+              : (BIZ.fallback || "Good question — let me have someone get back to you. What's your name and the best number to reach you?");
+  }
+
   var CSS = [
     "#aibc-agent-btn{position:fixed;right:20px;bottom:20px;z-index:99990;background:#1d4ed8;color:#fff;border:none;border-radius:999px;padding:14px 20px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}",
     "#aibc-agent-btn:hover{background:#1e40af}",
@@ -546,13 +587,13 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
 
   var btn = document.createElement("button");
   btn.id = "aibc-agent-btn";
-  btn.textContent = "🎙️ Talk to our 24/7 receptionist";
+  btn.textContent = (BIZ && BIZ.button) || "🎙️ Talk to our 24/7 receptionist";
   document.body.appendChild(btn);
 
   var panel = document.createElement("div");
   panel.id = "aibc-agent-panel";
   panel.innerHTML =
-    '<div class="aibc-head"><div><b>AIBC Receptionist</b><span>24/7 · voice or type' + (MOCK ? " · demo (mock)" : "") + '</span></div>' +
+    '<div class="aibc-head"><div><b>' + (BIZ ? BIZ.name.replace(/</g, "&lt;") + " · Front Desk" : "AIBC Receptionist") + '</b><span>24/7 · voice or type' + (BIZ ? " · AI receptionist" : (MOCK ? " · demo (mock)" : "")) + '</span></div>' +
     '<button class="aibc-x" aria-label="Close">×</button></div>' +
     '<div id="aibc-log"></div>' +
     '<div class="aibc-langrow"><span>🎙 Mic language:</span>' +
@@ -563,7 +604,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
     '<input id="aibc-input" type="text" placeholder="Type or tap the mic…" autocomplete="off">' +
     '<button class="aibc-ibtn send" id="aibc-send">Send</button></div>' +
     '<div class="aibc-status" id="aibc-status"></div>' +
-    '<div class="aibc-note">AI receptionist demo by AIBC — this same agent can answer your business calls 24/7.</div>';
+    '<div class="aibc-note">' + (BIZ ? 'Demo AI receptionist by <a href="https://aibcusa.com" target="_blank" rel="noopener" style="color:inherit">AIBC</a> — built for ' + BIZ.name.replace(/</g, "&lt;") + '.' : 'AI receptionist demo by AIBC — this same agent can answer your customers 24/7.') + '</div>';
   document.body.appendChild(panel);
 
   var log = panel.querySelector("#aibc-log");
@@ -581,6 +622,9 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
   var callState = "idle";
   var ringTimer = null, ringTick = null, ringResolve = null, ringEl = null;
   var pendingText = null; // visitor typed while the owner was ringing
+  var askDirect = false;  // opened via AIBCReceptionist.ask(): a question is
+                          // already on the table, so beginCall must skip the
+                          // ring/greeting — the answer is the only voice.
   var lastLang = null;    // visitor's language once they speak ('zh'|'vi'|'en')
 
   function emitRing(phase, kind) {
@@ -639,10 +683,17 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
   };
   // Public hook for page-embedded entry points (v4 homepage hero demo
   // card): open() opens the panel; ask(text) opens it and sends text
-  // through the normal send path, exactly as if the visitor typed it.
+  // through the normal send path, exactly as if the visitor typed it —
+  // except the greeting NEVER plays on this path: the chip already put
+  // a question on the table, so the answer must be the first and only
+  // voice (a spoken self-introduction colliding with the answer is
+  // exactly the bug this guards against).
   window.AIBCReceptionist = {
     open: function () { window.AIBC_AGENT.open(); },
     ask: function (text) {
+      askDirect = true;   // beginCall() (fired by open) skips ring + greeting
+      cancelRing();       // a ring an earlier click started dies silently
+      stopSpeaking();     // a greeting already playing is cut, not overlapped
       window.AIBC_AGENT.open();
       sendUser(text);
     },
@@ -657,7 +708,33 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
   function flushPending() {
     if (pendingText) { var p = pendingText; pendingText = null; processUser(p); }
   }
+  /* Silence whatever voice is currently playing (prerecorded clip or
+   * live synth). Used by the ask() path so its answer never overlaps a
+   * greeting an earlier open in the same gesture may have started. */
+  function stopSpeaking() {
+    if (currentAudio) { try { currentAudio.pause(); } catch (e) { /* ignore */ } currentAudio = null; }
+    if (typeof window !== "undefined" && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+  }
+  /* Abandon an in-progress ring WITHOUT resolving it: the beginCall /
+   * startTransfer promise simply never settles, so no owner-hello or
+   * handoff line is posted or spoken. Used when ask() takes over
+   * mid-ring — the question on the table outranks the ring. */
+  function cancelRing() {
+    if (callState !== "ringing") return;
+    if (ringTimer) clearTimeout(ringTimer);
+    if (ringTick) clearInterval(ringTick);
+    ringTimer = ringTick = null;
+    if (ringEl) { ringEl.remove(); ringEl = null; }
+    ringResolve = null;
+    callState = "ai";
+  }
   function beginCall() {
+    if (askDirect) {
+      // Opened via ask(): question already on the table — no ring, no
+      // greeting (neither posted nor spoken); the answer stands alone.
+      callState = "ai";
+      return;
+    }
     if (AIBC_AGENT_CONFIG.mode === "human_first") {
       startRing("initial").then(function (answered) {
         if (answered) {
@@ -669,7 +746,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
       });
     } else {
       callState = "ai";
-      postAgent("Hi, this is AIBC's 24/7 receptionist. I can tell you about our websites, videos, and receptionist service — or take your number for a callback. How can I help?", true);
+      postAgent(BIZ ? BIZ.greeting : "Hi, this is AIBC's 24/7 receptionist. I can tell you about our websites, videos, and receptionist service — or take your number for a callback. How can I help?", true);
     }
   }
   function startTransfer() {
@@ -712,7 +789,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
 
   function bcp47(text) {
     var l = detectLang(text);
-    return l === "zh" ? "zh-CN" : (l === "vi" ? "vi-VN" : "en-US");
+    return l === "zh" ? "zh-CN" : (l === "vi" ? "vi-VN" : (l === "es" ? "es-US" : "en-US"));
   }
 
   /* ------------------------------------------------------------------ *
@@ -831,7 +908,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
   }
 
   function saveLead(lead) {
-    var card = addMsg("📋 Lead captured\nName: " + (lead.name || "—") + "\nContact: " + (lead.contact || "—") + "\nNeed: " + (lead.need || "—") + "\nThe AIBC team will follow up shortly.", "lead");
+    var card = addMsg("📋 Lead captured\nName: " + (lead.name || "—") + "\nContact: " + (lead.contact || "—") + "\nNeed: " + (lead.need || "—") + "\nThe " + (BIZ ? BIZ.name : "AIBC") + " team will follow up shortly." + (BIZ ? "\n(Demo — on your live site this goes straight to your phone.)" : ""), "lead");
     try { card.scrollIntoView(); } catch (e) { /* not supported everywhere */ }
     if (!MOCK && API) {
       fetch(API + "/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }).catch(function () {});
@@ -875,7 +952,7 @@ window.AIBC_PRERECORDED = {"byText":{"Hi, this is AIBC's 24/7 receptionist. I ca
       log.scrollTop = log.scrollHeight;
     };
     if (MOCK) {
-      setTimeout(function () { done(mockReply(history.slice(0, -1), text)); }, 450);
+      setTimeout(function () { done((BIZ ? bizReply : mockReply)(history.slice(0, -1), text)); }, 450);
     } else {
       fetch(API + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history }) })
         .then(function (r) { return r.json(); })
