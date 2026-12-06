@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guttman &amp; Reiter — Attorneys at Law | Ithaca, NY</title>
+<meta name="description" content="Guttman & Reiter is an Ithaca, New York law firm providing experienced trial, business and family law representation across Tompkins County and the Finger Lakes. Call (607) 272-2102.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e1e30; --navy:#132c47; --navy-2:#1c3d5f;
+    --blue:#2f6df6; --blue-dark:#1f55cc; --blue-soft:#eef4ff;
+    --muted:#54687c; --bg:#ffffff; --bg-soft:#f5f8fb;
+    --line:#e3eaf1; --star:#f5a623;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(14,30,48,.08);
+    --shadow-lg:0 24px 48px rgba(14,30,48,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:800;letter-spacing:-.022em;color:var(--ink);line-height:1.12}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header.site{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:15px;padding-bottom:15px;gap:16px}
+  .brand{text-decoration:none;display:flex;align-items:center;gap:12px}
+  .brand .mark{width:44px;height:44px;border-radius:13px;background:var(--navy);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;letter-spacing:.01em}
+  .brand .name{font-size:19.5px;font-weight:800;letter-spacing:-.01em;color:var(--navy);line-height:1.1}
+  .brand .sub{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:2px}
+  nav.main{display:flex;gap:28px;align-items:center}
+  nav.main a{text-decoration:none;font-size:15px;color:var(--ink);font-weight:600}
+  nav.main a:hover{color:var(--blue)}
+  nav.main a.btn{color:#fff}
+  nav.main a.btn:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 30px;border-radius:999px;transition:background .2s,transform .2s;border:2px solid var(--navy)}
+  .btn:hover{background:var(--navy-2);transform:translateY(-1px)}
+  .btn.blue{background:var(--blue);border-color:var(--blue)}
+  .btn.blue:hover{background:var(--blue-dark)}
+  .btn.outline{background:#fff;color:var(--navy);border-color:#c9d6e2}
+  .btn.outline:hover{border-color:var(--navy);background:#fff}
+  header .btn{padding:11px 22px;font-size:15px}
+  @media(max-width:900px){nav.main a{display:none}}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,#f2f7fc 0%,#ffffff 100%);padding:64px 0 70px;overflow:hidden}
+  .hero .cols{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+  @media(max-width:940px){.hero .cols{grid-template-columns:1fr}}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:999px;box-shadow:0 2px 8px rgba(14,30,48,.05);margin-bottom:22px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block}
+  .hero h1{font-size:clamp(40px,4.6vw,58px);font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p.lead{margin-top:20px;font-size:18.5px;color:var(--muted);max-width:540px;line-height:1.65}
+  .hero .cta-row{margin-top:32px;display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+  .hero .cta-note{font-size:14.5px;color:var(--muted);font-weight:500}
+  .hero .stats{margin-top:44px;display:flex;gap:18px 0;flex-wrap:wrap}
+  .hero .stat{padding:0 22px;border-left:1px solid var(--line);flex:1 1 0;min-width:0}
+  .hero .stat:first-child{padding-left:0;border-left:none}
+  .hero .stat b{display:block;font-size:27px;font-weight:900;letter-spacing:-.02em;color:var(--navy);line-height:1.1}
+  .hero .stat span{font-size:13.5px;color:var(--muted);font-weight:500}
+  @media(max-width:560px){.hero .stat{padding:0 16px}.hero .stat b{font-size:23px}}
+  .hero-media{position:relative}
+  .hero-media img{width:100%;height:520px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow-lg)}
+  @media(max-width:940px){.hero-media img{height:340px}}
+  .hero-card{position:absolute;left:22px;bottom:22px;background:#fff;border-radius:16px;box-shadow:var(--shadow-lg);padding:15px 20px;display:flex;align-items:center;gap:14px}
+  .hero-card .dot{width:42px;height:42px;border-radius:12px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;flex:0 0 42px}
+  .hero-card .dot svg{width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .hero-card b{display:block;font-size:15px;color:var(--ink);line-height:1.3}
+  .hero-card span{font-size:13.5px;color:var(--muted)}
+
+  section{padding:76px 0}
+  .sec-head{max-width:760px;margin-bottom:42px}
+  .sec-head .kicker{color:var(--blue);letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;font-weight:800;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(29px,3.2vw,38px)}
+  .sec-head p{color:var(--muted);margin-top:13px;font-size:17px}
+
+  /* practice areas */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:940px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;transition:box-shadow .2s,transform .2s}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .card .ic{width:52px;height:52px;border-radius:15px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .card .ic svg{width:25px;height:25px;stroke:var(--navy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:19.5px;margin-bottom:9px}
+  .card p{font-size:15px;color:var(--muted)}
+  .card ul{margin:12px 0 0 18px;font-size:14.5px;color:var(--muted)}
+  .card ul li{margin-top:3px}
+
+  /* reviews */
+  .reviews{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .reviews .cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+  @media(max-width:860px){.reviews .cols{grid-template-columns:1fr}}
+  .score-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:36px;text-align:center}
+  .score-card .score{font-size:64px;font-weight:900;letter-spacing:-.03em;color:var(--navy);line-height:1}
+  .score-card .stars{color:var(--star);font-size:24px;letter-spacing:5px;margin:10px 0 6px}
+  .score-card p{color:var(--muted);font-size:15px}
+  .score-card p b{color:var(--ink)}
+  .rev-points{display:grid;gap:14px}
+  .rev-point{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:flex;gap:15px;align-items:flex-start}
+  .rev-point .tick{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .rev-point b{display:block;font-size:16.5px}
+  .rev-point span{font-size:14.5px;color:var(--muted)}
+
+  /* about / why */
+  .about .cols{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  @media(max-width:900px){.about .cols{grid-template-columns:1fr}}
+  .about img.photo{width:100%;height:440px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow-lg)}
+  @media(max-width:900px){.about img.photo{height:300px}}
+  .about p{color:var(--muted);margin-bottom:15px;font-size:16.5px}
+  .about p b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .chips span{background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--navy)}
+  .chips-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-top:26px}
+
+  /* attorneys */
+  .attys{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.attys{grid-template-columns:1fr}}
+  .atty{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;gap:22px;transition:box-shadow .2s}
+  .atty:hover{box-shadow:var(--shadow)}
+  .atty .mono{flex:0 0 74px;width:74px;height:74px;border-radius:20px;background:linear-gradient(140deg,var(--navy),var(--navy-2));color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .atty h3{font-size:21px}
+  .atty .role{color:var(--blue);font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:4px 0 11px}
+  .atty p{font-size:15px;color:var(--muted)}
+  .atty p b{color:var(--ink)}
+
+  /* contact */
+  .contact{background:var(--bg-soft);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+  @media(max-width:880px){.contact-grid{grid-template-columns:1fr}}
+  .info-block{margin-bottom:26px}
+  .info-block h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:7px;font-weight:800}
+  .info-block p{font-size:17px}
+  .info-block a{color:var(--navy);font-weight:700;text-decoration:none}
+  .info-block a:hover{color:var(--blue);text-decoration:underline}
+  table.hours{border-collapse:collapse;font-size:16px}
+  table.hours td{padding:4px 20px 4px 0}
+  table.hours td:last-child{font-weight:600}
+  form.demo-form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+  form.demo-form label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
+  form.demo-form label:first-child{margin-top:0}
+  form.demo-form input,form.demo-form textarea{width:100%;border:1.5px solid #d3dde6;border-radius:12px;padding:13px 14px;font-size:15.5px;font-family:inherit;background:#fbfcfe;outline:none}
+  form.demo-form input:focus,form.demo-form textarea:focus{border-color:var(--blue)}
+  form.demo-form textarea{min-height:100px;resize:vertical}
+  form.demo-form button{margin-top:22px;width:100%;border:none;cursor:pointer;justify-content:center;font-size:16.5px}
+  .form-note{font-size:13px;color:var(--muted);margin-top:13px;text-align:center}
+
+  footer{background:var(--navy);color:#b9c9da;padding:50px 0 96px;font-size:14.5px}
+  footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  footer .fname{color:#fff;font-size:20px;font-weight:800;letter-spacing:-.01em}
+  footer a{color:#fff;text-decoration:none;font-weight:700}
+  footer .disc{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:12.5px;color:#8fa5bb;line-height:1.6}
+
+  /* sticky mobile call bar */
+  .callbar{display:none}
+  @media(max-width:700px){
+    .callbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:99;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+    .callbar a{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:14px 6px;font-size:15.5px;border-radius:999px}
+    .callbar a.call{background:var(--navy);color:#fff}
+    .callbar a.consult{background:#fff;color:var(--navy);border:2px solid #c9d6e2}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <div class="mark">G&amp;R</div>
+      <div>
+        <div class="name">Guttman &amp; Reiter</div>
+        <div class="sub">Attorneys at Law · Ithaca, NY</div>
+      </div>
+    </a>
+    <nav class="main">
+      <a href="#practice">Practice Areas</a>
+      <a href="#about">About</a>
+      <a href="#attorneys">Attorneys</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="tel:+16072722102">Call (607) 272-2102</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <span class="pill"><i></i> Ithaca · Tompkins County · The Finger Lakes</span>
+        <h1>Experienced trial, business &amp; family law attorneys — <em>right here in Ithaca.</em></h1>
+        <p class="lead">From divorce and custody to real estate closings, wills and estates, and business law, Guttman &amp; Reiter has represented individuals, families, and businesses across seven upstate counties with seasoned, personal counsel.</p>
+        <div class="cta-row">
+          <a class="btn blue" href="tel:+16072722102">Call (607) 272-2102</a>
+          <a class="btn outline" href="#contact">Request a Consultation</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>50 Years</b><span>senior partner admitted in 1976</span></div>
+          <div class="stat"><b>7 Counties</b><span>served across the region</span></div>
+          <div class="stat"><b>15+ Areas</b><span>of law under one roof</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="hero.jpg" alt="Bright, modern law office conference room" loading="eager">
+        <div class="hero-card">
+          <div class="dot"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div><b>411 North Tioga Street, Ithaca</b><span>Mon–Fri · 9:00 AM – 5:00 PM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="practice">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Practice Areas</div>
+      <h2>One firm for the legal matters that shape a life</h2>
+      <p>Most clients come to us for one matter and stay for the rest. Whatever brings you in, you will work directly with an experienced attorney — not a call center.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></div>
+        <h3>Family &amp; Divorce Law</h3>
+        <p>Divorce, custody, visitation, and child support handled with care — including collaborative law and negotiated separation agreements when a courtroom fight isn't the answer.</p>
+        <ul><li>Divorce &amp; separation agreements</li><li>Custody &amp; visitation</li><li>Child support</li><li>Collaborative family law</li></ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg></div>
+        <h3>Wills, Trusts &amp; Estates</h3>
+        <p>Plan ahead and protect the people you love. We draft wills and trusts, guide executors through probate, and help families settle estates without unnecessary conflict.</p>
+        <ul><li>Wills &amp; estate planning</li><li>Trusts</li><li>Probate &amp; estate administration</li></ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+        <h3>Real Estate Law</h3>
+        <p>Buying, selling, or disputing property in the Finger Lakes? We handle residential and commercial transactions and the disputes that can come with them.</p>
+        <ul><li>Purchases, sales &amp; closings</li><li>Property disputes</li><li>Commercial transactions</li></ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+        <h3>Business &amp; Nonprofit Law</h3>
+        <p>Formation, contracts, and day-to-day counsel for local businesses and not-for-profit organizations — plus the tax questions that come with running them.</p>
+        <ul><li>Business formation &amp; contracts</li><li>Nonprofit counsel</li><li>Tax law</li></ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div>
+        <h3>Criminal Defense &amp; DWI</h3>
+        <p>Charged with a crime or a DWI? Early, experienced defense matters. We protect your record, your license, and your future at every step of the case.</p>
+        <ul><li>Criminal defense</li><li>DWI / DUI defense</li></ul>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l7-4 7 4"/><path d="M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/><path d="M8 21h8"/></svg></div>
+        <h3>Personal Injury &amp; Litigation</h3>
+        <p>Injured in an auto accident or harmed by medical malpractice? We pursue the compensation you deserve, and we litigate general civil disputes when settlement fails.</p>
+        <ul><li>Auto accidents</li><li>Medical malpractice</li><li>General litigation</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="cols">
+      <div class="score-card">
+        <div class="score">4.2</div>
+        <div class="stars">★★★★☆</div>
+        <p>Rated by clients on <b>Birdeye</b><br>from <b>17 reviews</b></p>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:24px">
+          <div class="kicker">Client Reviews</div>
+          <h2>Trusted by families &amp; businesses across the Finger Lakes</h2>
+        </div>
+        <div class="rev-points">
+          <div class="rev-point"><div class="tick">✓</div><div><b>Direct access to your attorney</b><span>Your matter is handled by an attorney who knows your name and your file.</span></div></div>
+          <div class="rev-point"><div class="tick">✓</div><div><b>A dedicated paralegal team</b><span>Experienced support staff keep every case moving and every client informed.</span></div></div>
+          <div class="rev-point"><div class="tick">✓</div><div><b>One firm, start to finish</b><span>From a first home closing to estate planning years later — counsel that stays with you.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="photo" src="about.jpg" alt="Attorney shaking hands with a client">
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:20px">
+          <div class="kicker">About the Firm</div>
+          <h2>Local counsel, seasoned judgment</h2>
+        </div>
+        <p>Guttman &amp; Reiter is an Ithaca law firm of experienced trial, business, and family law attorneys. Our senior partner has practiced law in New York <b>since 1976</b> — five decades of courtrooms, closings, and counsel for the people of this region.</p>
+        <p>We are a small firm on purpose. Your matter is handled by an attorney who knows your name and your file, backed by a <b>dedicated paralegal team</b> — the way a hometown practice should work.</p>
+        <div class="chips-label">Proudly serving seven counties</div>
+        <div class="chips">
+          <span>Tompkins</span><span>Cortland</span><span>Onondaga</span><span>Broome</span><span>Cayuga</span><span>Schuyler</span><span>Tioga</span>
+        </div>
+        <p style="margin-top:28px"><a class="btn" href="tel:+16072722102">Talk to an Attorney: (607) 272-2102</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="attorneys" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Our Attorneys</div>
+      <h2>Meet the partners</h2>
+    </div>
+    <div class="attys">
+      <div class="atty">
+        <div class="mono">CG</div>
+        <div>
+          <h3>W. Charles Guttman</h3>
+          <div class="role">Senior Partner</div>
+          <p><b>Boston University School of Law.</b> Admitted to the New York Bar in <b>1976</b>, Charles Guttman brings 50 years of experience in trial, business, and family law to every matter he handles.</p>
+        </div>
+      </div>
+      <div class="atty">
+        <div class="mono">ER</div>
+        <div>
+          <h3>Elizabeth A. Reiter</h3>
+          <div class="role">Partner</div>
+          <p><b>SUNY Buffalo Law School.</b> Admitted in <b>2002</b>, Elizabeth Reiter's practice covers real estate transactions and disputes, estate planning, family law, business law, and litigation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Contact</div>
+      <h2>Schedule a consultation</h2>
+      <p>Call the office or send a message below. We return calls promptly during business hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-block">
+          <h3>Office</h3>
+          <p>Guttman &amp; Reiter, Attorneys at Law<br>411 North Tioga Street<br>Ithaca, NY 14850</p>
+        </div>
+        <div class="info-block">
+          <h3>Phone &amp; Fax</h3>
+          <p>Phone: <a href="tel:+16072722102">(607) 272-2102</a><br>Fax: (607) 272-2350</p>
+        </div>
+        <div class="info-block">
+          <h3>Office Hours</h3>
+          <table class="hours">
+            <tr><td>Monday – Friday</td><td>9:00 AM – 5:00 PM</td></tr>
+            <tr><td>Saturday – Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+      </div>
+      <form class="demo-form" onsubmit="return false">
+        <label for="g-name">Your Name</label>
+        <input id="g-name" type="text" placeholder="Full name">
+        <label for="g-phone">Phone</label>
+        <input id="g-phone" type="tel" placeholder="(607) ___-____">
+        <label for="g-matter">What is this about?</label>
+        <textarea id="g-matter" placeholder="Briefly describe your matter (please don't include confidential details)"></textarea>
+        <button class="btn blue" type="submit">Send Message</button>
+        <div class="form-note">Prefer to talk? Call <a href="tel:+16072722102" style="color:var(--navy);font-weight:700">(607) 272-2102</a></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="fname">Guttman &amp; Reiter</div>
+        <div style="margin-top:6px">Attorneys at Law · 411 North Tioga Street, Ithaca, NY 14850</div>
+      </div>
+      <div>
+        <div>Phone: <a href="tel:+16072722102">(607) 272-2102</a></div>
+        <div style="margin-top:4px">Fax: (607) 272-2350 · Mon–Fri 9 AM – 5 PM</div>
+      </div>
+    </div>
+    <div class="disc">Attorney Advertising. The information on this site is for general information purposes only and does not constitute legal advice. Contacting the firm does not create an attorney–client relationship. Prior results do not guarantee a similar outcome.</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="call" href="tel:+16072722102">Call (607) 272-2102</a>
+  <a class="consult" href="#contact">Consultation</a>
+</div>
+
+</body>
+</html>
