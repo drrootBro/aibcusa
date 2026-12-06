@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakeview Auto Care — Auto Repair in Downtown Ithaca, NY | (607) 555-0142</title>
+<meta name="description" content="Lakeview Auto Care is a family-owned auto repair shop in downtown Ithaca, NY. Oil changes, brakes, tires, NYS inspections & full auto repair. Call (607) 555-0142.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0a6ebd; --blue-dark:#084e86; --blue-deep:#063a63;
+    --blue-soft:#e9f4fd; --sky:#f2f8fd;
+    --orange:#f2762e; --orange-dark:#d95f1a;
+    --ink:#17242e; --muted:#55707f;
+    --line:#dbe8f1; --star:#f5a623;
+    --shadow:0 10px 30px rgba(8,78,134,.09);
+    --shadow-lg:0 24px 48px rgba(8,78,134,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:800;letter-spacing:-.022em;line-height:1.14;color:var(--ink)}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  header.site{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:16px}
+  .brand{text-decoration:none;display:flex;align-items:center;gap:13px}
+  .brand .badge{width:47px;height:47px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 47px}
+  .brand .badge svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .brand .name{font-size:20px;font-weight:800;color:var(--blue-deep);line-height:1.12;letter-spacing:-.015em}
+  .brand .sub{font-size:11.5px;color:var(--orange-dark);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+  nav.main{display:flex;gap:27px;align-items:center}
+  nav.main a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+  nav.main a:hover{color:var(--blue)}
+  nav.main a.btn{color:#fff}
+  nav.main a.btn:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 30px;border-radius:999px;transition:background .2s,transform .2s;border:2px solid var(--orange)}
+  .btn:hover{background:var(--orange-dark);border-color:var(--orange-dark);transform:translateY(-1px)}
+  .btn.blue{background:var(--blue);border-color:var(--blue)}
+  .btn.blue:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+  .btn.outline{background:#fff;color:var(--blue-dark);border-color:#bcd6ea}
+  .btn.outline:hover{border-color:var(--blue);background:#fff}
+  header .btn{padding:11px 22px;font-size:15px}
+  @media(max-width:900px){nav.main a{display:none}}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,#eaf5fd 0%,#ffffff 96%);padding:60px 0 66px;overflow:hidden}
+  .hero .cols{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+  @media(max-width:940px){.hero .cols{grid-template-columns:1fr}}
+  .pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);color:var(--blue-deep);font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:999px;box-shadow:0 2px 8px rgba(8,78,134,.06);margin-bottom:22px}
+  .pill .stars{color:var(--star);letter-spacing:1.5px;font-size:13px}
+  .hero h1{font-size:clamp(38px,4.4vw,56px);font-weight:900;color:var(--blue-deep)}
+  .hero h1 em{font-style:normal;color:var(--orange-dark)}
+  .hero p.lead{margin-top:19px;font-size:18.5px;color:#33586e;max-width:540px;line-height:1.65}
+  .hero .cta-row{margin-top:30px;display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+  .hero .cta-note{margin-top:16px;font-size:14.5px;color:var(--muted);font-weight:500}
+  .hero-media{position:relative}
+  .hero-media img{width:100%;height:520px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow-lg)}
+  @media(max-width:940px){.hero-media img{height:340px}}
+  .hero-card{position:absolute;left:22px;bottom:22px;background:#fff;border-radius:16px;box-shadow:var(--shadow-lg);padding:15px 20px;display:flex;align-items:center;gap:14px}
+  .hero-card .dot{width:42px;height:42px;border-radius:12px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;flex:0 0 42px}
+  .hero-card .dot svg{width:21px;height:21px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .hero-card b{display:block;font-size:15px;line-height:1.3}
+  .hero-card span{font-size:13.5px;color:var(--muted)}
+
+  /* trust strip */
+  .trust{border-bottom:1px solid var(--line);background:#fff}
+  .trust .wrap{display:flex;gap:12px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px;justify-content:space-between}
+  .trust-item{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--blue-deep)}
+  .trust-item .stars{color:var(--star);letter-spacing:2px}
+  .trust-item span{color:var(--muted);font-weight:500}
+  .trust-item .tick{color:var(--blue);font-weight:900}
+
+  section{padding:74px 0}
+  .sec-head{max-width:740px;margin-bottom:40px}
+  .sec-head .kicker{color:var(--orange-dark);letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;font-weight:800;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(29px,3.2vw,38px);color:var(--blue-deep)}
+  .sec-head p{color:var(--muted);margin-top:13px;font-size:17px}
+
+  /* services */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+  @media(max-width:940px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 26px;transition:box-shadow .2s,transform .2s}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .card .ic{width:52px;height:52px;border-radius:15px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .card .ic svg{width:25px;height:25px;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18.5px;color:var(--blue-deep);margin-bottom:8px}
+  .card p{font-size:14.5px;color:var(--muted)}
+
+  /* reviews */
+  .reviews{background:var(--sky);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .reviews .cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+  @media(max-width:860px){.reviews .cols{grid-template-columns:1fr}}
+  .score-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:36px;text-align:center}
+  .score-card .score{font-size:64px;font-weight:900;letter-spacing:-.03em;color:var(--blue-deep);line-height:1}
+  .score-card .stars{color:var(--star);font-size:24px;letter-spacing:5px;margin:10px 0 6px}
+  .score-card p{color:var(--muted);font-size:15px}
+  .score-card p b{color:var(--ink)}
+  .rev-points{display:grid;gap:14px}
+  .rev-point{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:flex;gap:15px;align-items:flex-start}
+  .rev-point .tick{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .rev-point b{display:block;font-size:16.5px}
+  .rev-point span{font-size:14.5px;color:var(--muted)}
+
+  /* why */
+  .why-sec .cols{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:center}
+  @media(max-width:900px){.why-sec .cols{grid-template-columns:1fr}}
+  .why-sec img.photo{width:100%;height:480px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow-lg)}
+  @media(max-width:900px){.why-sec img.photo{height:320px}}
+  .why-list{display:grid;gap:14px}
+  .why-item{border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;gap:17px;align-items:flex-start;background:#fff}
+  .why-item .num{flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .why-item h3{font-size:17.5px;color:var(--blue-deep);margin-bottom:5px}
+  .why-item p{font-size:14.5px;color:var(--muted)}
+
+  /* visit / contact */
+  .visit{background:var(--sky);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+  @media(max-width:880px){.contact-grid{grid-template-columns:1fr}}
+  .info-block{margin-bottom:24px}
+  .info-block h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-dark);margin-bottom:7px;font-weight:800}
+  .info-block p{font-size:17px}
+  .info-block a{color:var(--blue);font-weight:700;text-decoration:none}
+  .info-block a:hover{text-decoration:underline}
+  table.hours{border-collapse:collapse;font-size:16px}
+  table.hours td{padding:4px 20px 4px 0}
+  table.hours td:last-child{font-weight:600}
+  form.demo-form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+  form.demo-form label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
+  form.demo-form label:first-child{margin-top:0}
+  form.demo-form input,form.demo-form select,form.demo-form textarea{width:100%;border:1.5px solid #cbdae6;border-radius:12px;padding:13px 14px;font-size:15.5px;font-family:inherit;background:#fbfdff;outline:none}
+  form.demo-form input:focus,form.demo-form select:focus,form.demo-form textarea:focus{border-color:var(--blue)}
+  form.demo-form textarea{min-height:84px;resize:vertical}
+  form.demo-form button{margin-top:22px;width:100%;border:none;cursor:pointer;justify-content:center;font-size:16.5px}
+  .form-note{font-size:13px;color:var(--muted);margin-top:13px;text-align:center}
+
+  footer{background:var(--blue-deep);color:#b7d3e6;padding:50px 0 96px;font-size:14.5px}
+  footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  footer .fname{color:#fff;font-size:20px;font-weight:800;letter-spacing:-.01em}
+  footer a{color:#fff;text-decoration:none;font-weight:700}
+  footer .fine{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-size:12.5px;color:#8fb0c6}
+
+  .callbar{display:none}
+  @media(max-width:700px){
+    .callbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:99;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+    .callbar a{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:14px 6px;font-size:15.5px;border-radius:999px}
+    .callbar a.call{background:var(--orange);color:#fff}
+    .callbar a.book{background:#fff;color:var(--blue-dark);border:2px solid #bcd6ea}
+  }
+</style>
+</head>
+<body>
+<div style="background:#0B1B33;color:#fff;font:600 13px/1.4 Inter,Arial,sans-serif;text-align:center;padding:8px 12px">Sample website by <a href="https://aibcusa.com" style="color:#FFB48E">AIBC</a> · fictional business, for illustration only</div>
+
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg></div>
+      <div>
+        <div class="name">Lakeview Auto Care</div>
+        <div class="sub">Family-Owned · Since 2011</div>
+      </div>
+    </a>
+    <nav class="main">
+      <a href="#services">Services</a>
+      <a href="#why">Why Lakeview</a>
+      <a href="#visit">Hours &amp; Location</a>
+      <a class="btn" href="tel:+16075550142">Call (607) 555-0142</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <span class="pill"><span class="stars">★★★★★</span> 4.8 on Google · Downtown Ithaca's neighborhood auto shop</span>
+        <h1>Honest auto repair, <em>explained in plain English</em> — right downtown.</h1>
+        <p class="lead">Complete auto service &amp; repair for foreign and domestic vehicles. You'll always get competitive prices and a full explanation of any work your car needs — before we do it.</p>
+        <div class="cta-row">
+          <a class="btn" href="tel:+16075550142">Call (607) 555-0142</a>
+          <a class="btn outline" href="#book">Request an Appointment</a>
+        </div>
+        <div class="cta-note">Walkable from the Commons · Loaner cars available</div>
+      </div>
+      <div class="hero-media">
+        <img src="hero.jpg" alt="Technician servicing a vehicle in a bright, modern auto shop" loading="eager">
+        <div class="hero-card">
+          <div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <div><b>Open Mon–Fri · 8:00 AM – 5:30 PM</b><span>200 Lakeview Ave, Ithaca — call ahead, we book up fast</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-item"><span class="stars">★★★★★</span> 4.8 on Google <span>(120+ reviews)</span></div>
+    <div class="trust-item"><span class="tick">✓</span> ASE-Certified <span>· technicians</span></div>
+    <div class="trust-item"><span class="tick">✓</span> Family-Owned <span>· 15 years in business</span></div>
+    <div class="trust-item"><span class="tick">✓</span> NYS Inspection Station</div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Services</div>
+      <h2>Everything your car needs, under one roof</h2>
+      <p>Full auto service and repair for foreign and domestic vehicles — from a quick oil change to the tricky stuff other shops send away.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21h14M7 21v-4l2-9h6l2 9v4"/><path d="M12 8V4M9 4h6"/></svg></div>
+        <h3>Oil Changes &amp; Maintenance</h3>
+        <p>Scheduled maintenance that keeps your warranty — and your car — on track: oil changes, tune-ups, fluids, and factory-interval service.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <h3>Brakes</h3>
+        <p>Squeaking, grinding, or a soft pedal? We inspect, explain, and repair brakes with quality parts — and show you the old ones.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></div>
+        <h3>Tires &amp; Wheel Balancing</h3>
+        <p>New tires, rotations, and precision wheel balancing to keep your ride smooth and your tread wearing evenly.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>NYS Inspections</h3>
+        <p>Official New York State inspection station. In and out, with an honest report on anything that needs attention.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M2 17h20v3H2zM7 9h4M7 12.5h7"/></svg></div>
+        <h3>Exhaust, Heaters &amp; Radiators</h3>
+        <p>Exhaust systems, heating and cooling, and radiator service — the unglamorous systems that keep winter in Ithaca bearable.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 20v-6M12 20V8M18 20v-9"/><path d="M3 20h18M6 14l6-6 6 3"/></svg></div>
+        <h3>Struts, Shocks &amp; Suspension</h3>
+        <p>Bouncing, pulling, or uneven tire wear? We diagnose and repair struts, shocks, and steering so the car feels right again.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+        <h3>Tune-Ups &amp; Diagnostics</h3>
+        <p>Rough idle, warning lights, poor mileage — we find the real cause and explain your options before any work begins.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 16l1.5-5A2 2 0 0 1 6.4 9.5h11.2a2 2 0 0 1 1.9 1.5L21 16"/><rect x="2" y="16" width="20" height="4" rx="1"/><circle cx="7" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></div>
+        <h3>Classic, Diesel &amp; Fleets</h3>
+        <p>Our specialties: classic cars, diesel vehicles, and fleet accounts for local businesses that can't afford downtime.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 15h4"/></svg></div>
+        <h3>Loaner Cars</h3>
+        <p>Need wheels while yours is in the shop? Ask about a loaner car for longer repairs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="cols">
+      <div class="score-card">
+        <div class="score">4.5</div>
+        <div class="stars">★★★★★</div>
+        <p>Rated by customers on <b>Google</b><br>from <b>120+ reviews</b></p>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:24px">
+          <div class="kicker">Customer Reviews</div>
+          <h2>Why Ithaca drivers keep coming back</h2>
+        </div>
+        <div class="rev-points">
+          <div class="rev-point"><div class="tick">✓</div><div><b>People who actually listen</b><span>Customers consistently describe a friendly, knowledgeable team that listens to what you say about your car.</span></div></div>
+          <div class="rev-point"><div class="tick">✓</div><div><b>Everything explained up front</b><span>What's needed, what can wait, and what it costs — in plain English, before any work begins.</span></div></div>
+          <div class="rev-point"><div class="tick">✓</div><div><b>Fair, competitive prices</b><span>Honest downtown service without the dealership markup — and no mystery line items.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-sec" id="why">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="photo" src="why.jpg" alt="Technician working under the hood in the shop">
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:26px">
+          <div class="kicker">Why Lakeview</div>
+          <h2>The shop Ithaca keeps recommending</h2>
+        </div>
+        <div class="why-list">
+          <div class="why-item"><div class="num">1</div><div><h3>Family-owned &amp; operated</h3><p>Our family has run this shop for 15 years. Customers consistently say the same thing: friendly, knowledgeable people who actually listen to what you say about your car.</p></div></div>
+          <div class="why-item"><div class="num">2</div><div><h3>Full explanations, fair prices</h3><p>No mystery line items. We explain what's needed, what can wait, and what it costs — in plain English, before we pick up a wrench.</p></div></div>
+          <div class="why-item"><div class="num">3</div><div><h3>Truly downtown</h3><p>200 Lakeview Avenue — drop your car and walk to the Commons, work, or home. No shuttle roulette, no rides across town.</p></div></div>
+          <div class="why-item"><div class="num">4</div><div><h3>Foreign &amp; domestic</h3><p>From daily drivers to classics and diesels, our technicians service foreign and domestic vehicles of all ages.</p></div></div>
+        </div>
+        <p style="margin-top:26px"><a class="btn blue" href="tel:+16075550142">Book Your Visit: (607) 555-0142</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Visit Us</div>
+      <h2>Hours, location &amp; appointments</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-block">
+          <h3>Address</h3>
+          <p>Lakeview Auto Care<br>200 Lakeview Avenue<br>Ithaca, NY 14850</p>
+        </div>
+        <div class="info-block">
+          <h3>Phone</h3>
+          <p><a href="tel:+16075550142">(607) 555-0142</a></p>
+        </div>
+        <div class="info-block">
+          <h3>Hours</h3>
+          <table class="hours">
+            <tr><td>Monday – Friday</td><td>8:00 AM – 5:30 PM</td></tr>
+            <tr><td>Saturday – Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+        <div class="info-block">
+          <h3>Good to know</h3>
+          <p style="font-size:15.5px;color:var(--muted)">The shop is often fully booked — please call ahead to schedule. Loaner cars available for longer repairs.</p>
+        </div>
+      </div>
+      <form class="demo-form" id="book" onsubmit="return false">
+        <label for="d-name">Your Name</label>
+        <input id="d-name" type="text" placeholder="Full name">
+        <label for="d-phone">Phone</label>
+        <input id="d-phone" type="tel" placeholder="(607) ___-____">
+        <label for="d-service">What does your car need?</label>
+        <select id="d-service">
+          <option>Oil change / maintenance</option>
+          <option>Brakes</option>
+          <option>Tires / balancing</option>
+          <option>NYS inspection</option>
+          <option>Something's not right — please diagnose</option>
+          <option>Other repair</option>
+        </select>
+        <label for="d-msg">Anything we should know?</label>
+        <textarea id="d-msg" placeholder="Year / make / model, and what's going on"></textarea>
+        <button class="btn" type="submit">Request Appointment</button>
+        <div class="form-note">In a hurry? Call us at <a href="tel:+16075550142" style="color:var(--blue);font-weight:700">(607) 555-0142</a></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="fname">Lakeview Auto Care</div>
+        <div style="margin-top:6px">200 Lakeview Avenue, Ithaca, NY 14850 · Family-owned since 2011</div>
+      </div>
+      <div>
+        <div>Phone: <a href="tel:+16075550142">(607) 555-0142</a></div>
+        <div style="margin-top:4px">Mon–Fri 8:00 AM – 5:30 PM · Sat–Sun Closed</div>
+      </div>
+    </div>
+    <div class="fine">Lakeview Auto Care · NYS Inspection Station</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="call" href="tel:+16075550142">Call (607) 555-0142</a>
+  <a class="book" href="#book">Book Appointment</a>
+</div>
+
+</body>
+</html>
