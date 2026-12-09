@@ -15,33 +15,33 @@ export async function onRequestPost(context) {
         id: "D1",
         name: "Body Signals",
         shortDesc: "How you react to normal physical discomfort.",
-        oneSmallShift: "Set a 48-hour 'No Symptom Search' rule whenever you notice a minor twinge, and redirect your attention to one concrete physical task.",
+        oneSmallShift: "Set a strict 48-hour 'No Symptom Search' rule whenever you notice a minor twinge, and redirect your attention to one concrete physical task.",
         feedback: {
-          normal: "You trust objective checkups and treat physical fatigue as a simple cue to rest. Healthy baseline—no adjustment needed.",
-          edge: "Even after symptoms improve, a small habit of checking or googling lingers. Catch it early before it drains your day.",
-          reset: "Your mind is treating normal physical recovery as an ongoing threat. Breaking the symptom-checking loop is your top priority here."
+          normal: "You treat objective medical reassurance and physical recovery as reliable data. Instead of catastrophizing normal fatigue or random aches, you let your body do its job and move on. This is a grounded, resilient baseline—no adjustment needed.",
+          edge: "Even when your body is clearly bouncing back, a subtle habit of monitoring or googling symptoms lingers in the background. You aren't panicking, but checking for reassurance actually keeps the worry alive longer than the discomfort itself. Catching that urge early will save you hours of quiet mental drain.",
+          reset: "Your brain is overriding objective evidence of recovery and treating normal physical fluctuations as an unresolved threat. Repeated body-scanning and symptom searching create a feedback loop: the more you look for danger, the louder normal bodily sensations feel. Breaking the checking habit—not finding more certainty—is what restores calm."
         }
       },
       {
         id: "D2",
         name: "Loop Thinking",
         shortDesc: "How fast you drop minor, solved mistakes.",
-        oneSmallShift: "Close the loop physically: set up one 2-minute preventive fix (like autopay or a reminder), then consciously declare the case closed.",
+        oneSmallShift: "Close the loop physically: set up one 2-minute preventive fix (like autopay or a calendar reminder), then consciously declare the case closed.",
         feedback: {
-          normal: "You let minor, resolved mistakes stay in the past. Moving on the same day is a strong emotional recovery baseline.",
-          edge: "Even after a problem is fixed, your mind likes to replay it for a day or two. It's mild, but it quietly leaks mental energy.",
-          reset: "Your brain is treating a closed, minor error as an active crisis—turning a small hiccup into days or weeks of self-criticism."
+          normal: "You separate a brief, solved mistake from your overall competence. Feeling annoyed for a few minutes, fixing it, and closing the mental tab the same day shows a healthy emotional half-life. You don't pay twice for the same error.",
+          edge: "Logically you know the issue is resolved, yet your mind keeps replaying the mistake for a day or two as if re-examining it will undo it. This mild rumination doesn't derail your life, but it quietly taxes your focus and turns a small administrative hiccup into unnecessary self-friction.",
+          reset: "Your mind is treating a closed, low-stakes error as an active crisis—stretching a $35 mistake into days or weeks of self-criticism. When a single slip snowballs into 'I always mess things up,' the real cost is no longer the mistake itself, but the ongoing mental tax you keep charging yourself."
         }
       },
       {
         id: "D3",
         name: "Social Sensitivity",
         shortDesc: "How you read brief or ambiguous messages.",
-        oneSmallShift: "Take people's stated explanation at face value unless there is a repeated pattern; stop re-reading past texts once the chat moves on.",
+        oneSmallShift: "Take people's stated explanation at face value unless there is a repeated pattern; stop re-reading past texts once the conversation moves on.",
         feedback: {
-          normal: "You give friends the benefit of the doubt and don't over-read short replies. Very steady social baseline.",
-          edge: "You mostly accept the explanation, though a slight doubt lingers for a day or two. Remind yourself that brief usually just means busy.",
-          reset: "Ambiguous texts trigger a strong threat response that sticks around even after reassurance, making you pull back unnecessarily."
+          normal: "You default to a balanced, realistic interpretation of brief messages and update your read effortlessly once new context arrives. You don't burn energy decoding tone where none was intended—a strong foundation for low-drama relationships.",
+          edge: "You accept the explanation on the surface, but a faint doubt lingers for a day or two while you mentally replay the exchange. That slight hyper-awareness of tone is common, though reminding yourself that 'short usually just means busy' will help you let go faster.",
+          reset: "Ambiguous social cues are triggering a disproportionate threat response that sticks around even after clear reassurance. Re-reading old messages or quietly pulling back protects you from imagined rejection in the short term, but over time it creates distance where there wasn't a real conflict."
         }
       },
       {
@@ -50,9 +50,9 @@ export async function onRequestPost(context) {
         shortDesc: "How you bounce back from low-energy days.",
         oneSmallShift: "Don't wait for motivation to return—pick one 5-minute physical task (make the bed, step outside, wash two dishes) to restart momentum.",
         feedback: {
-          normal: "You treat a low-energy weekend as normal recharging and bounce back naturally. Healthy energy regulation.",
-          edge: "A little self-criticism slows your rebound by a day or two. Dropping the guilt will help your energy return faster.",
-          reset: "One flat weekend easily snowballs into prolonged guilt and low momentum. Focus on tiny physical actions rather than waiting to feel inspired."
+          normal: "You recognize that human energy naturally fluctuates and allow yourself a flat, unproductive weekend without turning it into a moral failure. Because you don't add guilt on top of fatigue, your momentum returns naturally.",
+          edge: "You recover fairly quickly, but a layer of self-annoyance about 'wasting' the weekend slows your rebound by a day or two. Treating low-energy days as routine maintenance rather than a personal lapse will help your drive come back faster.",
+          reset: "A single low-energy weekend is triggering a guilt-and-withdrawal spiral that drags your mood down for days or weeks. When you wait to 'feel motivated' before acting, inertia deepens; rebuilding momentum here starts with tiny, low-friction physical actions rather than self-criticism."
         }
       },
       {
@@ -61,9 +61,9 @@ export async function onRequestPost(context) {
         shortDesc: "How quickly you relax after a false alarm.",
         oneSmallShift: "After a false alarm, do a 60-second physical reset (stand up, roll your shoulders, exhale slowly) to signal to your nervous system that the alert is over.",
         feedback: {
-          normal: "You feel a normal spike of tension before checking, then switch right back to calm once it's resolved.",
-          edge: "Your mind knows it's over, but your body stays slightly wound up for an hour or two. A quick physical exhale helps close the alert.",
-          reset: "Your nervous system stays stuck in high-alert mode long after the false alarm is cleared, draining your daily calm."
+          normal: "A brief spike of tension before an ambiguous call is completely normal—what matters is your off-switch. Your nervous system stands down the moment the all-clear arrives, keeping false alarms from spilling into the rest of your day.",
+          edge: "Your rational mind registers that everything is fine, yet your body stays slightly wound up for an hour or two afterward. That residual hum is just leftover adrenaline; a deliberate physical exhale helps your nervous system catch up with reality.",
+          reset: "Your internal threat system is staying locked in high-alert mode long after the false alarm has been cleared. Bracing for the next bad notification keeps your baseline stress artificially high and drains your daily calm even when nothing is actually wrong."
         }
       },
       {
@@ -72,9 +72,9 @@ export async function onRequestPost(context) {
         shortDesc: "How fast you cool down from minor annoyances.",
         oneSmallShift: "Give yourself a strict 2-minute 'vent timer'—after two minutes, deliberately switch your attention to music, a podcast, or your next task.",
         feedback: {
-          normal: "A quick flash of irritation that fades within minutes is completely normal. You don't let strangers rent space in your head.",
-          edge: "You cool down on your own, though it takes 20–30 minutes of mental grumbling. Shortening that cooldown window will save you energy.",
-          reset: "A one-minute annoyance is hijacking your mood for hours or spilling onto people around you. A deliberate attention switch is needed."
+          normal: "A quick flash of irritation at rude behavior is human; letting it evaporate within minutes shows strong emotional containment. You refuse to let a stranger's one-minute discourtesy rent space in your head.",
+          edge: "You cool down on your own without blowing up, though 20–30 minutes of mental grumbling still siphons off your energy. Shortening that internal replay window will keep minor daily friction from dulling your mood.",
+          reset: "A trivial, one-minute annoyance is hijacking your nervous system for hours—or leaking onto people who had nothing to do with it. Once the moment passes, staying angry doesn't punish the stranger; it only extends the disruption to your own day."
         }
       },
       {
@@ -83,9 +83,9 @@ export async function onRequestPost(context) {
         shortDesc: "How you handle small, annoying tasks.",
         oneSmallShift: "Separate starting from finishing: just look up the phone number and open the bill today—the hardest part is breaking the seal.",
         feedback: {
-          normal: "You handle small, annoying chores within a day or two and clear them off your mind. Very clean execution.",
-          edge: "You put it off for a few days while it mildly nags at you, but you still get it done. Tackling it earlier removes the background drag.",
-          reset: "Small, fixable hassles sit on your mental shelf for weeks, quietly draining far more energy than the 10-minute task itself."
+          normal: "You accept mild administrative friction, knock the task out within a day or two, and clear it off your mental desk. Handling small hassles promptly keeps your background cognitive load remarkably light.",
+          edge: "You get the task done, but putting it off for 3–5 days leaves it quietly nagging at the back of your mind. Tackling small nuisances a little earlier eliminates the low-grade dread that builds up while you wait.",
+          reset: "Small, easily fixable hassles are sitting on your mental shelf for weeks—quietly draining far more energy than the 10-minute task itself would take. Avoidance gives brief relief in the moment, but it compounds into lingering stress or avoidable losses."
         }
       },
       {
@@ -94,9 +94,9 @@ export async function onRequestPost(context) {
         shortDesc: "How you react to last-minute plan changes.",
         oneSmallShift: "Look at the person's track record over the last year rather than one isolated cancellation before deciding to pull back.",
         feedback: {
-          normal: "You accept genuine last-minute changes at face value and enjoy the unexpected free time. Secure, balanced trust baseline.",
-          edge: "Logically you understand, though a small chill or guard lingers for a day or two before warming back up.",
-          reset: "Even a well-explained change triggers a heavy protective wall, making you pull away for weeks or months."
+          normal: "You feel a normal flicker of disappointment, take a genuine explanation at face value, and pivot smoothly into enjoying your unexpected free time. Your trust baseline is steady and doesn't fracture over isolated scheduling hiccups.",
+          edge: "Logically you understand that urgent things happen, yet a subtle chill or defensiveness lingers for a day or two. Checking the person's overall reliability—rather than just the moment of disappointment—helps you warm back up faster.",
+          reset: "Even a well-explained, well-intentioned cancellation is triggering a heavy protective wall. Pulling back for weeks or months shields you from feeling let down, but it quietly erodes close connections over normal, unavoidable life friction."
         }
       },
       {
@@ -105,20 +105,20 @@ export async function onRequestPost(context) {
         shortDesc: "How you handle fair, polite corrections.",
         oneSmallShift: "Separate the mistake from your worth: mentally say 'Good catch' to close the ego loop before your brain starts building a defense.",
         feedback: {
-          normal: "Feeling a brief sting is human—quickly owning the mistake, fixing it, and moving on is a sign of strong emotional maturity.",
-          edge: "You handle it politely on the outside, but the internal sting lingers for a few hours. Practice separating the error from your identity.",
-          reset: "Fair corrections feel like a personal attack, leaving you embarrassed, defensive, or holding a quiet grudge for days or weeks."
+          normal: "Feeling a brief sting when corrected in front of others is completely human. Quickly recognizing the other person is right, fixing the error, and moving on without lingering defensiveness is a hallmark of high emotional maturity.",
+          edge: "You handle the correction gracefully on the outside, but the internal sting or awkwardness lingers for a few hours. Practicing a clean mental boundary between 'I made a mistake' and 'I was put down' will shorten that recovery window.",
+          reset: "Fair, polite corrections are landing like personal attacks—leaving you embarrassed, mentally building excuses, or holding a quiet grudge for days or weeks. When ego defense takes over, a routine 10-second fix turns into long-term relational tension."
         }
       },
       {
         id: "D10",
         name: "Comparison & Ego",
         shortDesc: "How you respond to a peer's big win.",
-        oneSmallShift: "Treat that flash of envy as useful data: ask yourself 'What specific part of their win do I actually want?' and write down one small step.",
+        oneSmallShift: "Treat that flash of envy as useful data: ask yourself 'What specific part of their win do I actually want for myself?' and write down one small step.",
         feedback: {
-          normal: "A brief pang of envy is completely human—turning it into genuine goodwill or mild inspiration within a couple of days is very healthy.",
-          edge: "You congratulate them, though quiet comparison lingers for a week or two. Refocusing on your own timeline will shorten that drag.",
-          reset: "A peer's win triggers heavy self-doubt or lingering bitterness for weeks or months, pulling your energy away from your own path."
+          normal: "A brief pang of envy when a peer wins big is normal human wiring. Turning that flash into genuine goodwill or mild inspiration within a day or two shows a secure sense of your own path and timeline.",
+          edge: "You congratulate them sincerely, yet quiet self-comparison lingers for a week or two and makes you feel slightly behind. Anchoring back to your own priorities and pace will keep someone else's highlight reel from dulling your focus.",
+          reset: "A peer's success is triggering heavy self-doubt, avoidance, or lingering bitterness that stretches across weeks or months. Because their win didn't take anything from you, staying stuck in comparison only siphons energy away from building your own momentum."
         }
       }
     ];
@@ -159,14 +159,14 @@ export async function onRequestPost(context) {
     });
 
     let overallTier = "Steady Baseline";
-    let overallSummary = "Your emotional recovery speed falls comfortably within the healthy human range across most everyday triggers.";
+    let overallSummary = "Your emotional recovery speed falls comfortably within the healthy human range across most everyday triggers. You experience normal friction without letting it linger unnecessarily.";
 
     if (totalScore >= 16 && totalScore <= 24) {
       overallTier = "Selective Drag";
-      overallSummary = "You handle most daily friction well, but a few specific triggers tend to linger longer than necessary.";
+      overallSummary = "You handle most daily friction well, but a few specific triggers tend to linger longer than necessary. Focusing on the 2–3 dimensions outside the green center will give you the biggest lift in daily calm.";
     } else if (totalScore >= 25) {
       overallTier = "High Recovery Load";
-      overallSummary = "Several everyday stressors are sticking around well past the event itself. Focus on your top 2 highest-scoring areas first.";
+      overallSummary = "Several everyday stressors are sticking around well past the event itself, quietly draining your energy. Don't try to fix everything at once—start with the 'One Small Shift' on your top 2 highest-scoring dimensions.";
     }
 
     const payload = {
