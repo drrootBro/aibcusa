@@ -1,14 +1,14 @@
 # WisdomAtlas Digital Shop (aibcusa.com/shop)
-> Instant-download bilingual study guides and digital tools by AIBC International LLC.
+> Bilingual study guides and digital tools by AIBC International LLC, delivered by email after Stripe payment (usually the same day, within 24 hours).
 
 ## Featured
 - CDL Test 2026 Texas Study Guide, 450 practice questions, bilingual English-Spanish, $14.99: learn in Spanish, prepare for the English exam.
 ## Categories
-- Exam prep: ServSafe, CNA, EPA 608, NY Notary, CDL Texas
-- Bilingual English-Spanish: CNA vocabulary, US citizenship flashcards in Spanish
+- Exam prep: CDL Texas, ServSafe, CNA skills and question bank, EPA 608, NY Notary, Medical Assistant Spanish scenarios, Phlebotomy order of draw, Food Safety Spanish cards, CNA shift handoff, Anatomy labeling and Anatomy & Physiology
+- Bilingual English-Spanish: CNA vocabulary, US citizenship flashcards in Spanish, Medical Terminology flashcards (120 cards), Spanish for Home Health Aides (24 phrase cards)
 - Kids learning: Grade 1 workbook
-- Wellness charts and caregiver binder (educational reference)
-- Self discovery: Zi Wei birth chart readings, Read Your Mind personality report, Talent discovery report
+- Wellness charts and caregiver tools (educational reference): acupressure chart, aging parent care binder, Emergency Life Planner
+- Self discovery: Zi Wei birth chart readings, Read Your Mind personality report, Talent discovery report, Reading Journal
 - Custom songs: personalized anniversary song MP3 and lyric video
 ## Delivery
-PDF instant download after Stripe payment, email backup link. Service products delivered by email.
+PDF products and access codes are emailed to the checkout address, usually the same day and within 24 hours. Service products (Zi Wei readings, custom songs) are delivered by email after intake. Study materials are independent preparation aids, not official publications, and do not guarantee exam results.
